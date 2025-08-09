@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Immobilier | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-blog {
+            background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(59, 130, 246, 0.8)), 
+                        url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-blog::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .property-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .article-card .image-container {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .article-card img {
+            transition: transform 0.5s ease;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .article-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .newsletter-box {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+            border-radius: 30px;
+            background: #eff6ff;
+        }
+        
+        .category-btn:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .author-card {
+            transition: all 0.3s ease;
+            background: #f0f7ff;
+            border-radius: 12px;
+        }
+        
+        .author-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #f59e0b;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            border-radius: 0 0 0 8px;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+        
+        .hero-btn {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .cta-section {
+            background: linear-gradient(120deg, #1e3a8a, #3b82f6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,261.3C672,256,768,224,864,197.3C960,171,1056,149,1152,165.3C1248,181,1344,235,1392,261.3L1440,288L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container flex items-center">
+                <img src="Images/LOGO.png" alt="Logo CONDE-Logement" class="logo h-10">
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200 font-medium">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200 font-medium">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="blog.html" class="hover:text-blue-200 font-medium underline">Blog</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-5 py-2 rounded-lg hover:bg-blue-50 font-semibold transition-all">Inscription</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-blog text-white py-20 relative">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Blog Immobilier CONDE-Logement</h1>
+            <p class="text-xl max-w-2xl mx-auto mb-8">Conseils, actualités et analyses du marché immobilier en Guinée et au-delà</p>
+            <div class="max-w-2xl mx-auto relative">
+                <input type="text" placeholder="Rechercher des articles..." class="w-full px-6 py-4 rounded-full bg-white bg-opacity-20 backdrop-blur-sm text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <button class="absolute right-3 top-3 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="container mx-auto py-12 px-4">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Section des articles -->
+            <div class="lg:w-2/3">
+                <!-- Articles en vedette -->
+                <div class="mb-12">
+                    <h2 class="section-title text-3xl font-bold text-blue-900 mb-6">Articles en vedette</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Article 1 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Investissement locatif">
+                                </div>
+                                <span class="badge bg-red-600 text-white">Investissement</span>
+                                <div class="popular-badge">POPULAIRE</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 15 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Malick Condé</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">Investissement locatif en 2023 : Les meilleurs quartiers de Conakry</h3>
+                                <p class="text-gray-700 mb-4">Découvrez les zones les plus rentables pour investir dans l'immobilier locatif à Conakry cette année. Analyse des rendements et perspectives de croissance.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 2 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Crédit immobilier">
+                                </div>
+                                <span class="badge bg-green-600 text-white">Financement</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 10 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Aïssatou Diallo</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">Obtenir un crédit immobilier en Guinée : Guide complet 2023</h3>
+                                <p class="text-gray-700 mb-4">Tout ce que vous devez savoir sur les conditions d'obtention, les taux d'intérêt et les démarches pour votre prêt immobilier cette année.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Derniers articles -->
+                <div class="mb-12">
+                    <h2 class="section-title text-3xl font-bold text-blue-900 mb-6">Derniers articles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Article 3 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Déco intérieur">
+                                </div>
+                                <span class="badge bg-yellow-600 text-white">Décoration</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 8 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Fatoumata Bérété</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">10 tendances déco pour moderniser votre intérieur sans gros travaux</h3>
+                                <p class="text-gray-700 mb-4">Découvrez les astuces déco qui transforment votre espace de vie sans rénovation lourde. Des idées accessibles pour un intérieur moderne.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 4 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Maison écologique">
+                                </div>
+                                <span class="badge bg-teal-600 text-white">Écologie</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 17 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Mohamed Camara</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">Maison écologique en Guinée : Solutions adaptées au climat local</h3>
+                                <p class="text-gray-700 mb-4">Comment construire ou rénover votre maison pour qu'elle soit plus écologique et adaptée au climat guinéen. Matériaux locaux et techniques innovantes.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 5 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Vente maison">
+                                </div>
+                                <span class="badge bg-purple-600 text-white">Conseils</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 17 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Sékou Traoré</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">Vendre sa maison rapidement : 7 erreurs à éviter absolument</h3>
+                                <p class="text-gray-700 mb-4">Les pièges courants qui font stagner votre vente immobilière et comment les éviter pour vendre votre bien dans les meilleurs délais.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 6 -->
+                        <div class="property-card fade-in">
+                            <div class="relative">
+                                <div class="image-container">
+                                    <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Immobilier neuf">
+                                </div>
+                                <span class="badge bg-blue-600 text-white">Législation</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span><i class="far fa-calendar mr-1"></i> 17 Juillet 2025</span>
+                                    <span class="mx-2">•</span>
+                                    <span><i class="far fa-user mr-1"></i> Mariama Bah</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-900 mb-3">Nouvelle loi immobilière 2023 : Ce qui change pour propriétaires et locataires</h3>
+                                <p class="text-gray-700 mb-4">Analyse des récentes modifications législatives et leurs implications concrètes pour les propriétaires bailleurs et les locataires en Guinée.</p>
+                                <a href="#" class="text-blue-600 font-medium flex items-center">
+                                    Lire l'article <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="flex justify-center">
+                    <nav class="flex items-center space-x-2">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full font-medium">1</a>
+                        <a href="#" class="px-4 py-2 hover:bg-blue-100 rounded-full">2</a>
+                        <a href="#" class="px-4 py-2 hover:bg-blue-100 rounded-full">3</a>
+                        <a href="#" class="px-4 py-2 hover:bg-blue-100 rounded-full">4</a>
+                        <span class="px-2 py-2">...</span>
+                        <a href="#" class="px-4 py-2 hover:bg-blue-100 rounded-full">12</a>
+                        <a href="#" class="px-4 py-2 bg-blue-100 hover:bg-blue-200 rounded-full"><i class="fas fa-chevron-right"></i></a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="lg:w-1/3">
+                <!-- Newsletter -->
+                <div class="property-card mb-8 newsletter-box text-white">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Restez informé</h3>
+                        <p class="mb-4">Recevez nos conseils et analyses immobilières directement dans votre boîte mail.</p>
+                        <form class="space-y-3">
+                            <input type="text" placeholder="Votre nom" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 backdrop-blur-sm text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            <input type="email" placeholder="Votre email" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 backdrop-blur-sm text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            <button type="submit" class="w-full bg-white text-blue-800 px-4 py-3 rounded-lg font-medium hover:bg-blue-50 hero-btn">
+                                S'abonner à la newsletter
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Catégories -->
+                <div class="property-card mb-8">
+                    <div class="p-6">
+                        <h3 class="section-title text-xl font-bold text-blue-900 mb-4">Catégories</h3>
+                        <div class="space-y-2">
+                            <a href="#" class="category-btn flex items-center justify-between px-4 py-3">
+                                <span>Conseils pratiques</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">18</span>
+                            </a>
+                            <a href="#" class="category-btn flex items-center justify-between px-4 py-3">
+                                <span>Investissement locatif</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">12</span>
+                            </a>
+                            <a href="#" class="category-btn flex items-center justify-between px-4 py-3">
+                                <span>Marché immobilier</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">9</span>
+                            </a>
+                            <a href="#" class="category-btn flex items-center justify-between px-4 py-3">
+                                <span>Financement</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">7</span>
+                            </a>
+                            <a href="#" class="category-btn flex items-center justify-between px-4 py-3">
+                                <span>Décoration & Rénovation</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">15</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Articles populaires -->
+                <div class="property-card mb-8">
+                    <div class="p-6">
+                        <h3 class="section-title text-xl font-bold text-blue-900 mb-4">Articles populaires</h3>
+                        <div class="space-y-4">
+                            <a href="#" class="flex items-start group">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden mr-4">
+                                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Estimation maison" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold group-hover:text-blue-600 transition-colors">Comment estimer correctement votre maison avant la vente</h4>
+                                    <div class="flex items-center text-sm text-gray-500 mt-1">
+                                        <span>5 Juillet 2025</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="flex items-start group">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden mr-4">
+                                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Impôts" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold group-hover:text-blue-600 transition-colors">Impôts immobiliers : Les déductions que vous ignorez peut-être</h4>
+                                    <div class="flex items-center text-sm text-gray-500 mt-1">
+                                        <span>22 Juillet 2025</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="flex items-start group">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden mr-4">
+                                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Travaux" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold group-hover:text-blue-600 transition-colors">Travaux de rénovation : Quels investissements rapportent le plus ?</h4>
+                                    <div class="flex items-center text-sm text-gray-500 mt-1">
+                                        <span>15 Juillet 2025</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Auteurs -->
+                <div class="property-card">
+                    <div class="p-6">
+                        <h3 class="section-title text-xl font-bold text-blue-900 mb-4">Nos experts</h3>
+                        <div class="space-y-4">
+                            <div class="author-card flex items-center p-4">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Expert" class="w-16 h-16 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold">Malick Condé</h4>
+                                    <p class="text-sm text-gray-600">Expert en investissement immobilier</p>
+                                </div>
+                            </div>
+                            <div class="author-card flex items-center p-4">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Expert" class="w-16 h-16 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold">Aïssatou Diallo</h4>
+                                    <p class="text-sm text-gray-600">Spécialiste financement immobilier</p>
+                                </div>
+                            </div>
+                            <div class="author-card flex items-center p-4">
+                                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Expert" class="w-16 h-16 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold">Sékou Traoré</h4>
+                                    <p class="text-sm text-gray-600">Consultant juridique immobilier</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Newsletter en bas de page -->
+    <section class="cta-section text-white py-16">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Des conseils immobiliers dans votre boîte mail</h2>
+                <p class="text-xl mb-6 max-w-2xl mx-auto">Abonnez-vous à notre newsletter pour recevoir chaque semaine des analyses de marché, des conseils d'experts et les dernières tendances immobilières.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="Votre adresse email" class="flex-1 px-6 py-4 rounded-lg bg-white bg-opacity-20 backdrop-blur-sm text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <button type="submit" class="bg-white text-blue-800 px-8 py-4 rounded-lg font-medium hover:bg-blue-50 hero-btn">
+                        S'abonner
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="Images/LOGO.png" alt="Logo CONDE-Logement" class="h-10">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300 transition-colors">Accueil</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300 transition-colors">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300 transition-colors">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300 transition-colors">Publier une annonce</a></li>
+                        <li><a href="blog.html" class="hover:text-blue-300 transition-colors">Blog</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Catégories du blog</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Conseils pratiques</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Investissement locatif</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Marché immobilier</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Financement</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Décoration & Rénovation</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition-colors">Législation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex flex-wrap justify-center gap-4 text-sm">
+                    <a href="CGU.html" class="hover:text-white transition-colors">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white transition-colors">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white transition-colors">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white transition-colors">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation pour les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.fade-in');
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>

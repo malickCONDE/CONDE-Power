@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publier une annonce | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo {
+            max-height: 40px;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #93c5fd;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .form-section {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+        
+        .option-card {
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .option-card:hover, .option-card.selected {
+            border-color: #3b82f6;
+            background-color: #f0f7ff;
+            transform: translateY(-3px);
+        }
+        
+        .option-card i {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+        
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        .drop-zone.active {
+            border-color: #3b82f6;
+            background-color: #f0f7ff;
+        }
+        
+        .thumbnail {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 120px;
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .thumbnail .delete {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            width: 60px;
+            height: 2px;
+            background: #cbd5e1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-number {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .step-text {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .step.active .step-text {
+            color: #1e40af;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation harmonisée -->
+    <nav class="bg-blue-800 text-white py-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="Images/LOGO.png" alt="Logo CONDE-Logement" class="logo mr-3">
+                <a href="index.html" class="text-xl font-bold">CONDE-Logement</a>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link hover:text-blue-200">Accueil</a>
+                <a href="louer.html" class="nav-link hover:text-blue-200">Louer</a>
+                <a href="acheter.html" class="nav-link hover:text-blue-200">Acheter</a>
+                <a href="publier.html" class="nav-link hover:text-blue-200 font-semibold underline">Publier une annonce</a>
+                <a href="apropos.html" class="nav-link hover:text-blue-200">À propos</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-1"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-4 py-2 rounded-md hover:bg-blue-50">Inscription</a>
+            </div>
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="md:hidden hidden bg-blue-700 mt-2 p-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 hover:text-blue-200">Accueil</a>
+            <a href="louer.html" class="block py-2 hover:text-blue-200">Louer</a>
+            <a href="acheter.html" class="block py-2 hover:text-blue-200">Acheter</a>
+            <a href="publier.html" class="block py-2 hover:text-blue-200 font-semibold">Publier une annonce</a>
+            <a href="apropos.html" class="block py-2 hover:text-blue-200">À propos</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section améliorée -->
+    <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Publiez votre annonce gratuitement</h1>
+            <p class="text-lg max-w-2xl mx-auto">Rejoignez des milliers de propriétaires et agents immobiliers qui ont trouvé des locataires et acheteurs sur CONDE-Logement</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#form-container" class="bg-white text-blue-800 px-6 py-3 rounded-lg hover:bg-blue-50 font-semibold">
+                    <i class="fas fa-pen mr-2"></i> Commencer maintenant
+                </a>
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold">
+                    <i class="fas fa-question-circle mr-2"></i> Comment publier ?
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Indicateur d'étapes -->
+    <div class="bg-gray-100 py-6">
+        <div class="container mx-auto px-4">
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Type de bien</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Détails</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Localisation</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Photos</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Contact</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire de publication -->
+    <main class="container mx-auto py-12 px-4">
+        <div id="form-container" class="max-w-4xl mx-auto card">
+            <div class="bg-blue-800 text-white p-5">
+                <h2 class="text-xl font-bold">Nouvelle annonce</h2>
+                <p class="text-blue-200 text-sm">Remplissez les informations ci-dessous pour publier votre annonce</p>
+            </div>
+            
+            <form id="publier-form" class="p-6">
+                <!-- Étape 1: Type d'annonce et de bien -->
+                <div id="step-1" class="form-step active">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Type d'annonce</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="option-card" data-type="location">
+                                <i class="fas fa-key"></i>
+                                <h4 class="font-bold mb-1">Location</h4>
+                                <p class="text-sm text-gray-600">Louer votre bien à des locataires</p>
+                            </div>
+                            <div class="option-card" data-type="vente">
+                                <i class="fas fa-home"></i>
+                                <h4 class="font-bold mb-1">Vente</h4>
+                                <p class="text-sm text-gray-600">Vendre votre propriété</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Type de bien</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="option-card" data-bien="appartement">
+                                <i class="fas fa-building"></i>
+                                <h4 class="font-bold mb-1">Appartement</h4>
+                            </div>
+                            <div class="option-card" data-bien="maison">
+                                <i class="fas fa-house-user"></i>
+                                <h4 class="font-bold mb-1">Maison</h4>
+                            </div>
+                            <div class="option-card" data-bien="studio">
+                                <i class="fas fa-bed"></i>
+                                <h4 class="font-bold mb-1">Studio</h4>
+                            </div>
+                            <div class="option-card" data-bien="terrain">
+                                <i class="fas fa-mountain"></i>
+                                <h4 class="font-bold mb-1">Terrain</h4>
+                            </div>
+                            <div class="option-card" data-bien="bureau">
+                                <i class="fas fa-briefcase"></i>
+                                <h4 class="font-bold mb-1">Bureau</h4>
+                            </div>
+                            <div class="option-card" data-bien="autre">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <h4 class="font-bold mb-1">Autre</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <div></div>
+                        <button type="button" class="next-step bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">
+                            Suivant <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Étape 2: Détails du bien -->
+                <div id="step-2" class="form-step hidden">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Caractéristiques du bien</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">Surface (m²)</label>
+                                <input type="number" min="0" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Nombre de pièces</label>
+                                <input type="number" min="0" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Nombre de chambres</label>
+                                <input type="number" min="0" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Nombre de salles de bain</label>
+                                <input type="number" min="0" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Prix et conditions</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">Prix</label>
+                                <div class="flex">
+                                    <input type="number" min="0" class="form-input rounded-r-none" placeholder="Montant">
+                                    <select class="form-input rounded-l-none w-32">
+                                        <option>GNF</option>
+                                        <option>€</option>
+                                        <option>$</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Charges comprises</label>
+                                <select class="form-input">
+                                    <option>Sélectionnez</option>
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                    <option>Partiellement</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">État du bien</label>
+                                <select class="form-input">
+                                    <option>Sélectionnez</option>
+                                    <option>Neuf</option>
+                                    <option>Excellent</option>
+                                    <option>Bon</option>
+                                    <option>À rénover</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Meublé</label>
+                                <select class="form-input">
+                                    <option>Sélectionnez</option>
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                    <option>Partiellement</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Équipements</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Chauffage</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Cuisine équipée</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Garage</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Jardin</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Piscine</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Balcon</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" class="form-checkbox text-blue-600">
+                                <span>Ascenseur</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Description</h3>
+                        <textarea class="form-input h-40" placeholder="Décrivez votre bien en détail..."></textarea>
+                        <p class="text-sm text-gray-500 mt-2">Minimum 50 caractères. Soyez précis pour attirer plus d'acheteurs/locataires.</p>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" class="prev-step bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-lg">
+                            <i class="fas fa-arrow-left mr-2"></i> Précédent
+                        </button>
+                        <button type="button" class="next-step bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">
+                            Suivant <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Étape 3: Localisation -->
+                <div id="step-3" class="form-step hidden">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Adresse du bien</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">Rue et numéro</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Complément d'adresse</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Code postal</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Ville</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="form-label">Région</label>
+                                <select class="form-input">
+                                    <option>Sélectionnez une région</option>
+                                    <option>Conakry</option>
+                                    <option>Kindia</option>
+                                    <option>Labé</option>
+                                    <option>Kankan</option>
+                                    <option>Nzérékoré</option>
+                                    <option>Boké</option>
+                                    <option>Faranah</option>
+                                    <option>Mamou</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Position sur la carte</h3>
+                        <div class="bg-gray-100 border rounded-lg p-4 h-64 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-map-marker-alt text-4xl text-blue-600 mb-4"></i>
+                                <p class="mb-4">Cliquez sur la carte pour positionner votre bien</p>
+                                <button type="button" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                    <i class="fas fa-map-marked-alt mr-2"></i> Ouvrir la carte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" class="prev-step bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-lg">
+                            <i class="fas fa-arrow-left mr-2"></i> Précédent
+                        </button>
+                        <button type="button" class="next-step bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">
+                            Suivant <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Étape 4: Photos -->
+                <div id="step-4" class="form-step hidden">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Ajouter des photos</h3>
+                        <p class="text-gray-600 mb-6">Les annonces avec photos sont consultées 10 fois plus que les autres. Ajoutez au moins 3 photos.</p>
+                        
+                        <div id="drop-zone" class="drop-zone mb-6">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-blue-600 mb-4"></i>
+                            <p class="text-lg font-medium mb-2">Glissez-déposez vos photos ici</p>
+                            <p class="text-gray-500 mb-4">Formats acceptés: JPG, PNG. Taille max: 5MB par photo</p>
+                            <button type="button" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                <i class="fas fa-folder-open mr-2"></i> Parcourir les fichiers
+                            </button>
+                            <input type="file" id="file-input" multiple accept="image/*" class="hidden">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="thumbnails-container">
+                            <!-- Les miniatures des photos seront ajoutées ici dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" class="prev-step bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-lg">
+                            <i class="fas fa-arrow-left mr-2"></i> Précédent
+                        </button>
+                        <button type="button" class="next-step bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">
+                            Suivant <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Étape 5: Contact et publication -->
+                <div id="step-5" class="form-step hidden">
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Vos coordonnées</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">Nom</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Prénom</label>
+                                <input type="text" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Téléphone</label>
+                                <input type="tel" class="form-input">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="form-label">Vous êtes</label>
+                                <select class="form-input">
+                                    <option>Propriétaire</option>
+                                    <option>Agent immobilier</option>
+                                    <option>Gestionnaire</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="text-lg font-semibold mb-4">Options de publication</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <input type="checkbox" id="premium" class="mt-1 mr-3 form-checkbox text-blue-600">
+                                <div>
+                                    <label for="premium" class="font-medium">Publication premium</label>
+                                    <p class="text-sm text-gray-600">Votre annonce sera mise en avant sur la page d'accueil et dans les résultats de recherche. <span class="text-blue-600 font-medium">+50 000 GNF</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="urgent" class="mt-1 mr-3 form-checkbox text-blue-600">
+                                <div>
+                                    <label for="urgent" class="font-medium">Annonce urgente</label>
+                                    <p class="text-sm text-gray-600">Badge "URGENT" sur votre annonce pour une plus grande visibilité. <span class="text-blue-600 font-medium">+30 000 GNF</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="highlight" class="mt-1 mr-3 form-checkbox text-blue-600" checked>
+                                <div>
+                                    <label for="highlight" class="font-medium">Mise en avant</label>
+                                    <p class="text-sm text-gray-600">Votre annonce apparaît en haut des résultats pendant 7 jours. <span class="text-blue-600 font-medium">+100 000 GNF</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-4 mt-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold">Total</h4>
+                            <span class="text-xl font-bold">0 GNF</span>
+                        </div>
+                        <p class="text-sm text-gray-600">La publication de base est toujours gratuite. Vous ne payez que les options supplémentaires.</p>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" class="prev-step bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-lg">
+                            <i class="fas fa-arrow-left mr-2"></i> Précédent
+                        </button>
+                        <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-medium">
+                            <i class="fas fa-paper-plane mr-2"></i> Publier l'annonce
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Section avantages améliorée -->
+    <section class="bg-gray-100 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Pourquoi publier sur CONDE-Logement?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6 text-center fade-in">
+                    <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-euro-sign text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Gratuit</h3>
+                    <p class="text-gray-600">Publication et gestion d'annonces 100% gratuites. Vous ne payez que si vous choisissez des options premium.</p>
+                </div>
+                <div class="card p-6 text-center fade-in">
+                    <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Visibilité</h3>
+                    <p class="text-gray-600">Des milliers de visiteurs chaque jour en Guinée et dans la diaspora.</p>
+                </div>
+                <div class="card p-6 text-center fade-in">
+                    <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Rapidité</h3>
+                    <p class="text-gray-600">Mise en ligne immédiate de votre annonce et validation sous 24 heures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Ce que disent nos utilisateurs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Fatoumata" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Fatoumata B.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"J'ai loué mon appartement en moins d'une semaine grâce à CONDE-Logement. La plateforme est très intuitive et les options premium valent vraiment le coup."</p>
+                </div>
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Mamadou" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Mamadou K.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"En tant qu'agent immobilier, je publie toutes mes annonces sur CONDE-Logement. C'est de loin la plateforme la plus efficace pour trouver des locataires sérieux en Guinée."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page harmonisé -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="Images/LOGO.png" alt="Logo CONDE-Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                        <li><a href="apropos.html" class="hover:text-blue-300">À propos</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Conseils pour louer</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guide du vendeur</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="tarifs.html" class="hover:text-blue-300">Nos tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex flex-wrap justify-center gap-4 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion des étapes du formulaire
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation entre les étapes
+            const steps = document.querySelectorAll('.form-step');
+            const stepIndicators = document.querySelectorAll('.step');
+            let currentStep = 1;
+            
+            // Fonction pour afficher une étape spécifique
+            function showStep(stepNumber) {
+                // Masquer toutes les étapes
+                steps.forEach(step => {
+                    step.classList.add('hidden');
+                    step.classList.remove('active');
+                });
+                
+                // Afficher l'étape demandée
+                const stepToShow = document.getElementById(`step-${stepNumber}`);
+                stepToShow.classList.remove('hidden');
+                stepToShow.classList.add('active');
+                
+                // Mettre à jour les indicateurs d'étape
+                stepIndicators.forEach(indicator => {
+                    indicator.classList.remove('active');
+                    if (parseInt(indicator.dataset.step) === stepNumber) {
+                        indicator.classList.add('active');
+                    }
+                });
+                
+                currentStep = stepNumber;
+            }
+            
+            // Boutons suivant
+            document.querySelectorAll('.next-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (currentStep < 5) {
+                        showStep(currentStep + 1);
+                    }
+                });
+            });
+            
+            // Boutons précédent
+            document.querySelectorAll('.prev-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (currentStep > 1) {
+                        showStep(currentStep - 1);
+                    }
+                });
+            });
+            
+            // Sélection des options
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Désélectionner toutes les cartes dans ce groupe
+                    const group = this.parentElement;
+                    group.querySelectorAll('.option-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Sélectionner la carte cliquée
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Zone de dépôt de fichiers
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+            const thumbnailsContainer = document.getElementById('thumbnails-container');
+            
+            if (dropZone && fileInput) {
+                // Ouvrir l'explorateur de fichiers au clic
+                dropZone.addEventListener('click', function() {
+                    fileInput.click();
+                });
+                
+                // Gérer le glisser-déposer
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    dropZone.addEventListener(eventName, preventDefaults, false);
+                });
+                
+                function preventDefaults(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    dropZone.addEventListener(eventName, highlight, false);
+                });
+                
+                ['dragleave', 'drop'].forEach(eventName => {
+                    dropZone.addEventListener(eventName, unhighlight, false);
+                });
+                
+                function highlight() {
+                    dropZone.classList.add('active');
+                }
+                
+                function unhighlight() {
+                    dropZone.classList.remove('active');
+                }
+                
+                // Gérer le dépôt de fichiers
+                dropZone.addEventListener('drop', handleDrop, false);
+                
+                function handleDrop(e) {
+                    const dt = e.dataTransfer;
+                    const files = dt.files;
+                    handleFiles(files);
+                }
+                
+                // Gérer la sélection via input file
+                fileInput.addEventListener('change', function() {
+                    handleFiles(this.files);
+                });
+                
+                function handleFiles(files) {
+                    [...files].forEach(uploadFile);
+                }
+                
+                function uploadFile(file) {
+                    // Vérifier le type et la taille du fichier
+                    if (!file.type.match('image.*')) {
+                        alert('Veuillez sélectionner une image (JPG, PNG)');
+                        return;
+                    }
+                    
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('La taille maximale est de 5MB par image');
+                        return;
+                    }
+                    
+                    // Créer une miniature
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const thumbnail = document.createElement('div');
+                        thumbnail.className = 'thumbnail';
+                        
+                        thumbnail.innerHTML = `
+                            <img src="${e.target.result}" alt="Photo du bien">
+                            <div class="delete"><i class="fas fa-times"></i></div>
+                        `;
+                        
+                        thumbnailsContainer.appendChild(thumbnail);
+                        
+                        // Gérer la suppression
+                        thumbnail.querySelector('.delete').addEventListener('click', function() {
+                            thumbnail.remove();
+                        });
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            }
+            
+            // Animation pour les éléments
+            setTimeout(() => {
+                const fadeElements = document.querySelectorAll('.fade-in');
+                fadeElements.forEach((el, index) => {
+                    el.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 300);
+            
+            // Menu mobile
+            document.getElementById('menu-toggle')?.addEventListener('click', function() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

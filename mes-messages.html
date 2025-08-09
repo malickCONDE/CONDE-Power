@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messagerie | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .conversation-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .conversation-item.active {
+            background-color: #dbeafe;
+        }
+        
+        .message-received {
+            background: white;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            max-width: 75%;
+        }
+        
+        .message-sent {
+            background: #dbeafe;
+            border-radius: 18px;
+            border-bottom-right-radius: 4px;
+            max-width: 75%;
+        }
+        
+        .message-input:empty::before {
+            content: "Écrivez votre message...";
+            color: #9CA3AF;
+        }
+        
+        .unread-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 10px;
+            height: 10px;
+            background-color: #3B82F6;
+            border-radius: 50%;
+        }
+        
+        .typing-indicator {
+            display: inline-block;
+            position: relative;
+            height: 20px;
+        }
+        
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #6B7280;
+            border-radius: 50%;
+            margin: 0 1px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-indicator span:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        .online-indicator {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #10B981;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        
+        .message-container {
+            height: calc(100vh - 240px);
+        }
+        
+        @media (max-width: 768px) {
+            .conversation-list {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 20;
+                background: white;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .conversation-list.active {
+                transform: translateX(0);
+            }
+            
+            .message-view {
+                display: none;
+            }
+            
+            .message-view.active {
+                display: flex;
+            }
+            
+            .back-to-conversations {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-700 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-home mr-2"></i>
+                    CONDE-Logement
+                </a>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200">Accueil</a>
+                <a href="annonces.html" class="hover:text-blue-200">Annonces</a>
+                <a href="publier.html" class="hover:text-blue-200">Publier</a>
+                <a href="messagerie.html" class="hover:text-blue-200 font-semibold border-b-2">Messages</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <a href="mes-alertes.html" class="hover:text-blue-200">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                             alt="Profil" class="w-10 h-10 rounded-full object-cover">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <span class="ml-2 hidden md:inline">Jean Dupont</span>
+                </div>
+            </div>
+            
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container mx-auto py-6 px-4">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="flex flex-col md:flex-row h-[calc(100vh-150px)]">
+                <!-- Liste des conversations (mobile: cachée par défaut) -->
+                <div class="conversation-list md:w-1/3 border-r border-gray-200 bg-gray-50 md:static absolute left-0 top-0 w-full h-full">
+                    <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+                        <h1 class="text-xl font-bold text-gray-800">Messagerie</h1>
+                        <button class="back-to-conversations md:hidden p-2 text-gray-500 rounded-full hover:bg-gray-200">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 border-b border-gray-200">
+                        <div class="relative">
+                            <input type="text" placeholder="Rechercher une conversation..." 
+                                   class="w-full pl-10 pr-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                            <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-y-auto h-[calc(100%-120px)]">
+                        <!-- Conversation 1 (active) -->
+                        <div class="conversation-item border-b border-gray-200 cursor-pointer flex items-center p-4 active relative">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-12 h-12 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold truncate text-gray-800">Agence Immobilière conakry</h3>
+                                    <span class="text-xs text-gray-500 ml-2">10:45</span>
+                                </div>
+                                <p class="text-sm text-gray-600 truncate">Bonjour, votre visite est confirmée pour demain à 14h...</p>
+                            </div>
+                            <div class="unread-indicator"></div>
+                        </div>
+                        
+                        <!-- Conversation 2 -->
+                        <div class="conversation-item border-b border-gray-200 cursor-pointer flex items-center p-4 relative">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-12 h-12 rounded-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold truncate text-gray-800">Pierre Martin</h3>
+                                    <span class="text-xs text-gray-500 ml-2">Hier</span>
+                                </div>
+                                <p class="text-sm text-gray-600 truncate">Je suis intéressé par votre appartement, est-il toujours disponible ?</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Conversation 3 -->
+                        <div class="conversation-item border-b border-gray-200 cursor-pointer flex items-center p-4 relative">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-12 h-12 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold truncate text-gray-800">Sophie Bernard</h3>
+                                    <span class="text-xs text-gray-500 ml-2">Lun</span>
+                                </div>
+                                <p class="text-sm text-gray-600 truncate">Merci pour la visite, nous vous ferons un retour d'ici demain</p>
+                            </div>
+                            <div class="unread-indicator"></div>
+                        </div>
+                        
+                        <!-- Conversation 4 -->
+                        <div class="conversation-item border-b border-gray-200 cursor-pointer flex items-center p-4 relative">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-12 h-12 rounded-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold truncate text-gray-800">OUMAR Lefevre</h3>
+                                    <span class="text-xs text-gray-500 ml-2">Sam</span>
+                                </div>
+                                <p class="text-sm text-gray-600 truncate">Le bail est signé, je vous envoie les documents ce soir</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Conversation 5 -->
+                        <div class="conversation-item border-b border-gray-200 cursor-pointer flex items-center p-4 relative">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-12 h-12 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold truncate text-gray-800">Agence Horizon</h3>
+                                    <span class="text-xs text-gray-500 ml-2">Ven</span>
+                                </div>
+                                <p class="text-sm text-gray-600 truncate">Votre annonce a été mise en ligne, voici le lien...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zone de discussion (mobile: cachée par défaut) -->
+                <div class="message-view md:w-2/3 flex flex-col w-full">
+                    <!-- En-tête de discussion -->
+                    <div class="p-4 border-b border-gray-200 flex items-center">
+                        <button class="back-to-conversations md:hidden p-2 text-gray-500 rounded-full hover:bg-gray-200 mr-2">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="relative mr-3">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Profil" class="w-10 h-10 rounded-full object-cover">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800">Agence Immobilière conakry</h2>
+                            <div class="flex items-center">
+                                <span class="text-xs text-gray-500">En ligne</span>
+                                <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">Pro vérifié</span>
+                            </div>
+                        </div>
+                        <div class="ml-auto flex space-x-2">
+                            <button class="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages -->
+                    <div class="flex-1 p-4 overflow-y-auto bg-gray-50 message-container" id="messages-container">
+                        <!-- Date séparatrice -->
+                        <div class="text-center my-4">
+                            <span class="bg-white px-3 py-1 rounded-full text-xs text-gray-500 shadow-sm">Aujourd'hui</span>
+                        </div>
+                        
+                        <!-- Message reçu -->
+                        <div class="flex mb-4">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div>
+                                <div class="message-received p-3 shadow-sm">
+                                    <p class="text-gray-800">Bonjour Jean, votre visite est confirmée pour demain à 14h au 25 rue de Rivoli, Paris 4e.</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1 ml-1">10:45 • Lu</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message envoyé -->
+                        <div class="flex justify-end mb-4">
+                            <div class="text-right">
+                                <div class="message-sent p-3 shadow-sm">
+                                    <p class="text-gray-800">Parfait, je serai présent. Dois-je apporter des documents particuliers ?</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1 mr-1">10:52 • Lu</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message reçu -->
+                        <div class="flex mb-4">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div>
+                                <div class="message-received p-3 shadow-sm">
+                                    <p class="text-gray-800">Un justificatif d'identité et un justificatif de domicile récent seront nécessaires pour la visite.</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1 ml-1">10:55 • Lu</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message envoyé -->
+                        <div class="flex justify-end mb-4">
+                            <div class="text-right">
+                                <div class="message-sent p-3 shadow-sm">
+                                    <p class="text-gray-800">D'accord, je les apporterai. Est-ce que l'appartement est bien exposé ?</p>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-1 mr-1">10:57 • Lu</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message en cours de frappe -->
+                        <div class="flex mb-4">
+                            <div class="relative mr-3">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                                <span class="online-indicator"></span>
+                            </div>
+                            <div>
+                                <div class="message-received p-3 shadow-sm">
+                                    <p class="typing-indicator flex items-center">
+                                        <span class="mr-1">En train d'écrire</span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Zone d'envoi de message -->
+                    <div class="p-4 border-t border-gray-200 bg-white">
+                        <div class="flex items-center">
+                            <button class="p-2 text-gray-500 hover:text-blue-600 mr-2">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <div contenteditable="true" class="message-input flex-1 border rounded-lg px-4 py-2 max-h-32 overflow-y-auto focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                                 role="textbox" aria-multiline="true"></div>
+                            <button id="send-button" class="ml-2 p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-between mt-2 text-xs text-gray-500">
+                            <div>
+                                <button class="hover:text-blue-600 mr-3">
+                                    <i class="far fa-smile mr-1"></i> Émoji
+                                </button>
+                                <button class="hover:text-blue-600">
+                                    <i class="fas fa-image mr-1"></i> Photo
+                                </button>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">0/500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation mobile
+            const menuToggle = document.getElementById('menu-toggle');
+            const backButtons = document.querySelectorAll('.back-to-conversations');
+            const conversationList = document.querySelector('.conversation-list');
+            const messageView = document.querySelector('.message-view');
+            
+            // Basculer entre la liste de conversations et la vue de message (mobile)
+            backButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (window.innerWidth < 768) {
+                        conversationList.classList.toggle('active');
+                        messageView.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Ouvrir une conversation (mobile)
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth < 768) {
+                        conversationList.classList.remove('active');
+                        messageView.classList.add('active');
+                        
+                        // Supprimer l'indicateur "non lu"
+                        const unreadIndicator = this.querySelector('.unread-indicator');
+                        if (unreadIndicator) {
+                            unreadIndicator.remove();
+                        }
+                    }
+                });
+            });
+            
+            // Envoi de message
+            const messageInput = document.querySelector('.message-input');
+            const sendButton = document.getElementById('send-button');
+            const messagesContainer = document.getElementById('messages-container');
+            
+            sendButton.addEventListener('click', function() {
+                const message = messageInput.innerText.trim();
+                if (message) {
+                    sendMessage(message);
+                    messageInput.innerText = '';
+                }
+            });
+            
+            // Permettre d'envoyer avec Entrée
+            messageInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    const message = messageInput.innerText.trim();
+                    if (message) {
+                        sendMessage(message);
+                        messageInput.innerText = '';
+                    }
+                }
+            });
+            
+            function sendMessage(message) {
+                // Créer le nouveau message
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end mb-4';
+                messageDiv.innerHTML = `
+                    <div class="text-right">
+                        <div class="message-sent p-3 shadow-sm">
+                            <p class="text-gray-800">${message}</p>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1 mr-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} • Envoyé</div>
+                    </div>
+                `;
+                
+                // Ajouter au conteneur
+                messagesContainer.appendChild(messageDiv);
+                
+                // Faire défiler vers le bas
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Simuler une réponse (dans une vraie app, ce serait via WebSocket)
+                simulateTyping();
+                setTimeout(() => {
+                    simulateReply();
+                }, 2000);
+            }
+            
+            function simulateTyping() {
+                // Supprimer tout indicateur de frappe existant
+                const existingTyping = document.querySelector('.typing-indicator');
+                if (existingTyping) {
+                    existingTyping.parentNode.parentNode.parentNode.remove();
+                }
+                
+                // Ajouter un nouvel indicateur de frappe
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'flex mb-4';
+                typingDiv.innerHTML = `
+                    <div class="relative mr-3">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                             alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div>
+                        <div class="message-received p-3 shadow-sm">
+                            <p class="typing-indicator flex items-center">
+                                <span class="mr-1">En train d'écrire</span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </p>
+                        </div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(typingDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+            
+            function simulateReply() {
+                // Supprimer l'indicateur de frappe
+                const typingIndicator = document.querySelector('.typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.parentNode.parentNode.parentNode.remove();
+                }
+                
+                // Ajouter la réponse
+                const replyDiv = document.createElement('div');
+                replyDiv.className = 'flex mb-4';
+                replyDiv.innerHTML = `
+                    <div class="relative mr-3">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                             alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div>
+                        <div class="message-received p-3 shadow-sm">
+                            <p class="text-gray-800">Oui, l'appartement est très bien exposé avec une belle lumière toute la journée. Vous verrez demain, c'est un vrai coup de cœur !</p>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1 ml-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} • Lu</div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(replyDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+            
+            // Faire défiler les messages vers le bas au chargement
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        });
+    </script>
+</body>
+</html>

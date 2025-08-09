@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .favorite-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            position: relative;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .favorite-card:hover .favorite-actions {
+            opacity: 1;
+        }
+        
+        .compare-checkbox:checked {
+            background-image: url("data:image/svg/xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+            background-color: #3B82F6;
+            border-color: #3B82F6;
+        }
+        
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .compare-section {
+            transition: all 0.4s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .compare-section.active {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+        
+        .compare-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .compare-table th, .compare-table td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .compare-table thead th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        
+        .compare-table tbody tr:nth-child(odd) {
+            background-color: #f9fafb;
+        }
+        
+        .compare-table tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+        
+        .compare-table tbody tr:hover {
+            background-color: #f0f7ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-700 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-home mr-2"></i>
+                    CONDE-Logement
+                </a>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200">Publier</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <a href="mes-alertes.html" class="hover:text-blue-200">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" class="w-10 h-10 rounded-full object-cover">
+                    <span class="ml-2 hidden md:inline">OUMAR DILLO</span>
+                </div>
+            </div>
+            
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto py-8 px-4">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="md:w-1/4">
+                <div class="bg-white rounded-xl shadow-md p-5 mb-6">
+                    <div class="flex items-center mb-6">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" class="w-16 h-16 rounded-full object-cover border-2 border-blue-500">
+                        <div class="ml-4">
+                            <h2 class="font-bold text-lg">OUMAR DILLO</h2>
+                            <p class="text-sm text-gray-600">Membre depuis Juillet 2025</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <a href="mon-compte.html" class="sidebar-link">
+                            <i class="fas fa-user mr-3 text-gray-500"></i>
+                            Mon compte
+                        </a>
+                        <a href="mes-annonces.html" class="sidebar-link">
+                            <i class="fas fa-list mr-3 text-gray-500"></i>
+                            Mes annonces
+                        </a>
+                        <a href="mes-favoris.html" class="sidebar-link active">
+                            <i class="fas fa-heart mr-3 text-red-500"></i>
+                            Mes favoris
+                            <span class="ml-auto bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">6</span>
+                        </a>
+                        <a href="mes-alertes.html" class="sidebar-link">
+                            <i class="fas fa-bell mr-3 text-gray-500"></i>
+                            Mes alertes
+                        </a>
+                        <a href="parametres.html" class="sidebar-link">
+                            <i class="fas fa-cog mr-3 text-gray-500"></i>
+                            Paramètres
+                        </a>
+                        <a href="#" class="sidebar-link text-red-600">
+                            <i class="fas fa-sign-out-alt mr-3"></i>
+                            Déconnexion
+                        </a>
+                    </nav>
+                </div>
+                
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-5">
+                    <h3 class="font-bold text-blue-800 mb-3">
+                        <i class="fas fa-lightbulb mr-2"></i> Astuces
+                    </h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i>
+                            <span>Utilisez la comparaison pour choisir entre plusieurs biens</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i>
+                            <span>Programmez des visites directement depuis vos favoris</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i>
+                            <span>Recevez des notifications si un bien favori baisse de prix</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Contenu principal -->
+            <div class="md:w-3/4">
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Mes Biens Favoris</h1>
+                            <p class="text-gray-600 mt-1">Retrouvez tous les biens que vous avez sauvegardés</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="relative group">
+                                <button class="bg-gray-100 hover:bg-gray-200 px-4 py-2.5 rounded-lg flex items-center transition">
+                                    <i class="fas fa-sliders-h mr-2"></i> Trier
+                                </button>
+                                <div class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg py-2 z-50 hidden group-hover:block border border-gray-200">
+                                    <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Plus récents</a>
+                                    <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Prix croissant</a>
+                                    <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Prix décroissant</a>
+                                    <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Surface</a>
+                                </div>
+                            </div>
+                            <button id="compare-btn" class="bg-gray-400 text-white px-4 py-2.5 rounded-lg flex items-center transition cursor-not-allowed">
+                                <i class="fas fa-exchange-alt mr-2"></i> Comparer (<span id="compare-count">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium">Tous</button>
+                        <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-sm">À louer</button>
+                        <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-sm">À vendre</button>
+                        <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-sm">Visites programmées</button>
+                    </div>
+
+                    <!-- Liste des favoris -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Favori 1 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="1">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Appartement Paris" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Appartement lumineux -CONAKRY</h3>
+                                        <span class="text-lg font-bold text-blue-600">850GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        45m² • 2 pièces • 1er étage
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>75010 Paris</span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 23/07/2025</span>
+                                        <span class="status-badge bg-green-100 text-green-800">Disponible</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Favori 2 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="2">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Maison Bordeaux" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Maison avec jardin - BOKE</h3>
+                                        <span class="text-lg font-bold text-green-600">420 000GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        110m² • 4 pièces • Jardin
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>33000 Bordeaux</span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 22/07/2025</span>
+                                        <span class="status-badge bg-yellow-100 text-yellow-800">Visite programmée</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Favori 3 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="3">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Maison moderne" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Maison moderne - KASSA</h3>
+                                        <span class="text-lg font-bold text-green-600">550 000GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        150m² • 5 pièces • Terrasse
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>69000 Conakry</COde></span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 18/07/2025</span>
+                                        <span class="status-badge bg-red-100 text-red-800">Vendu</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Favori 4 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="4">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Appartement moderne" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Appartement design - KAMSAR</h3>
+                                        <span class="text-lg font-bold text-blue-600">1 200GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        65m² • 3 pièces • Vue mer
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>13000 KAMSAR</span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 20/07/2025</span>
+                                        <span class="status-badge bg-green-100 text-green-800">Disponible</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Favori 5 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="5">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Loft industriel" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Loft industriel - KOUROUSSA</h3>
+                                        <span class="text-lg font-bold text-green-600">350 000GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        95m² • 2 pièces • Hauteur sous plafond
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>59000 KOUROUSSA</span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 19/07/2025</span>
+                                        <span class="status-badge bg-blue-100 text-blue-800">En négociation</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Favori 6 -->
+                        <div class="favorite-card">
+                            <label class="absolute top-3 left-3 z-10 cursor-pointer">
+                                <input type="checkbox" class="compare-checkbox sr-only peer" data-id="6">
+                                <div class="w-6 h-6 border-2 border-gray-300 rounded-md bg-white peer-checked:border-blue-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4 hidden peer-checked:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                            </label>
+                            <div class="absolute top-3 right-3 z-10 favorite-actions opacity-0 md:opacity-100 transition-opacity flex space-x-2">
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-sm"></i>
+                                </button>
+                                <button class="bg-white p-2 rounded-full text-gray-700 hover:text-red-600 hover:bg-red-50 shadow-sm">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                            <a href="annonce-details.html">
+                                <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Studio étudiant" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Studio étudiant - Toulouse</h3>
+                                        <span class="text-lg font-bold text-blue-600">480GNF</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3 flex items-center">
+                                        <i class="fas fa-expand-arrows-alt mr-2 text-gray-500"></i>
+                                        25m² • Meublé • Rénové
+                                    </p>
+                                    <div class="flex items-center text-sm text-gray-500 mb-3">
+                                        <i class="fas fa-map-marker-alt mr-2 text-gray-500"></i>
+                                        <span>31000 Toulouse</span>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Ajouté le 18/07/2025</span>
+                                        <span class="status-badge bg-green-100 text-green-800">Disponible</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Comparaison -->
+                <div id="compare-section" class="compare-section bg-white rounded-xl shadow-md overflow-hidden">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">Comparaison de biens</h2>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="compare-table min-w-full">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Caractéristiques</th>
+                                    <th class="text-center">Appartement Conakry</th>
+                                    <th class="text-center">Maison kindia</th>
+                                    <th class="text-center">Maison kankan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">Prix</td>
+                                    <td class="text-center">850GNF/mois</td>
+                                    <td class="text-center">420 000GNF</td>
+                                    <td class="text-center">550 000GNF</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Surface</td>
+                                    <td class="text-center">45m²</td>
+                                    <td class="text-center">110m²</td>
+                                    <td class="text-center">150m²</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Pièces</td>
+                                    <td class="text-center">2</td>
+                                    <td class="text-center">4</td>
+                                    <td class="text-center">5</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Type</td>
+                                    <td class="text-center">Appartement</td>
+                                    <td class="text-center">Maison</td>
+                                    <td class="text-center">Maison</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Localisation</td>
+                                    <td class="text-center">75010 Conakry</td>
+                                    <td class="text-center">33000 Kindia</td>
+                                    <td class="text-center">69000 Kankan</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">État</td>
+                                    <td class="text-center">Bon état</td>
+                                    <td class="text-center">Rénové</td>
+                                    <td class="text-center">Neuf</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Année</td>
+                                    <td class="text-center">1990</td>
+                                    <td class="text-center">2010</td>
+                                    <td class="text-center">2022</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancel-compare" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition">
+                            Annuler
+                        </button>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center">
+                            <i class="fas fa-download mr-2"></i> Exporter la comparaison
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion de la comparaison
+            const compareCheckboxes = document.querySelectorAll('.compare-checkbox');
+            const compareBtn = document.getElementById('compare-btn');
+            const compareSection = document.getElementById('compare-section');
+            const compareCount = document.getElementById('compare-count');
+            let selectedCount = 0;
+            
+            compareCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        selectedCount++;
+                    } else {
+                        selectedCount--;
+                    }
+                    
+                    compareCount.textContent = selectedCount;
+                    
+                    if (selectedCount >= 2) {
+                        compareBtn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                        compareBtn.classList.add('bg-blue-600', 'hover:bg-blue-700', 'cursor-pointer');
+                    } else {
+                        compareBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                        compareBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    }
+                });
+            });
+            
+            compareBtn.addEventListener('click', function() {
+                if (selectedCount >= 2) {
+                    compareSection.classList.add('active');
+                    compareSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            document.getElementById('cancel-compare').addEventListener('click', function() {
+                compareSection.classList.remove('active');
+                compareCheckboxes.forEach(cb => cb.checked = false);
+                selectedCount = 0;
+                compareCount.textContent = '0';
+                compareBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                compareBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            });
+            
+            // Actions sur les favoris
+            document.querySelectorAll('.favorite-actions button.fa-trash-alt').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const card = this.closest('.favorite-card');
+                    if (confirm("Supprimer ce bien de vos favoris ?")) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            card.remove();
+                            // Ici, vous feriez une requête AJAX pour supprimer le favori
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Actions sur les boutons de visite
+            document.querySelectorAll('.favorite-actions button.fa-calendar-alt').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    alert("Fonctionnalité de planification de visite");
+                });
+            });
+        });
+    </script>
+</body>
+</html>

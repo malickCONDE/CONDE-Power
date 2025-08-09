@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique des cookies | CONDE-Logement</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .cookie-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .cookie-table {
+            border-collapse: collapse;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .cookie-table th {
+            background-color: #3b82f6;
+            color: white;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .cookie-table th, 
+        .cookie-table td {
+            padding: 12px 15px;
+        }
+        
+        .cookie-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .cookie-table tr:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .cookie-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .cookie-badge-functional {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .cookie-badge-analytics {
+            background-color: #ede9fe;
+            color: #7e22ce;
+        }
+        
+        .cookie-badge-advertising {
+            background-color: #ffedd5;
+            color: #ea580c;
+        }
+        
+        .browser-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .browser-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .cookie-banner {
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+        }
+        
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+        
+        .consent-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .consent-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-home mr-2"></i>
+                    <span>CONDE-Logement</span>
+                </a>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200 font-medium">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200 font-medium">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div class="lg:hidden hidden bg-blue-700 px-4 py-3" id="mobile-menu">
+            <a href="index.html" class="block py-2 hover:text-blue-200">Accueil</a>
+            <a href="louer.html" class="block py-2 hover:text-blue-200">Louer</a>
+            <a href="acheter.html" class="block py-2 hover:text-blue-200">Acheter</a>
+            <a href="publier.html" class="block py-2 hover:text-blue-200">Publier</a>
+            <a href="contact.html" class="block py-2 hover:text-blue-200">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Section principale -->
+    <main class="flex-grow">
+        <div class="hero-section text-white py-16">
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6">Politique des cookies</h1>
+                <p class="text-lg max-w-2xl mx-auto">Dernière mise à jour : 17 juillet 2025</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-12 -mt-16">
+            <div class="cookie-card mx-auto">
+                <div class="bg-blue-700 text-white p-6 text-center">
+                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-600 border-2 border-blue-400">
+                        <i class="fas fa-cookie text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mt-4">Transparence sur l'utilisation des cookies</h2>
+                </div>
+                
+                <div class="p-8">
+                    <div class="info-box p-5 mb-8">
+                        <p class="text-blue-800">
+                            <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                            Cette politique explique comment CONDE-Logement utilise les cookies et technologies similaires sur notre site web.
+                        </p>
+                    </div>
+                    
+                    <section class="mb-10">
+                        <h2 class="text-xl font-bold mb-4 text-blue-800">1. Qu'est-ce qu'un cookie ?</h2>
+                        <p class="mb-4 text-gray-700 leading-relaxed">
+                            Un cookie est un petit fichier texte stocké sur votre appareil lorsque vous visitez un site web. 
+                            Il permet au site de mémoriser vos actions et préférences (connexion, langue, etc.) pendant 
+                            un certain temps. Les cookies jouent un rôle essentiel pour rendre les sites web plus efficaces 
+                            et personnaliser votre expérience de navigation.
+                        </p>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">À savoir</p>
+                                <p class="text-gray-600">
+                                    Les cookies ne peuvent pas exécuter de code ou contenir des virus. Ils ne sont pas dangereux en eux-mêmes, 
+                                    mais peuvent être utilisés pour suivre votre activité sur le web.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-10">
+                        <h2 class="text-xl font-bold mb-4 text-blue-800">2. Cookies utilisés sur CONDE-Logement</h2>
+                        
+                        <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm mb-6">
+                            <table class="cookie-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nom du cookie</th>
+                                        <th>Finalité</th>
+                                        <th>Durée</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="font-mono">session_id</td>
+                                        <td>Maintien de la session utilisateur</td>
+                                        <td>Session</td>
+                                        <td><span class="cookie-badge cookie-badge-functional">Fonctionnel</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-mono">consent_cookies</td>
+                                        <td>Enregistrement de votre consentement</td>
+                                        <td>1 an</td>
+                                        <td><span class="cookie-badge cookie-badge-functional">Fonctionnel</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-mono">_ga</td>
+                                        <td>Analyse d'audience (Google Analytics)</td>
+                                        <td>2 ans</td>
+                                        <td><span class="cookie-badge cookie-badge-analytics">Analyse</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-mono">_gid</td>
+                                        <td>Analyse d'audience (Google Analytics)</td>
+                                        <td>24h</td>
+                                        <td><span class="cookie-badge cookie-badge-analytics">Analyse</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-mono">ads_pref</td>
+                                        <td>Personnalisation des publicités</td>
+                                        <td>3 mois</td>
+                                        <td><span class="cookie-badge cookie-badge-advertising">Publicité</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="warning-box p-5">
+                            <p class="text-yellow-800">
+                                <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                <span class="font-medium">Important :</span> Les cookies fonctionnels sont essentiels 
+                                au bon fonctionnement du site. Si vous les désactivez, certaines fonctionnalités 
+                                pourraient ne plus être disponibles.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="mb-10">
+                        <h2 class="text-xl font-bold mb-4 text-blue-800">3. Pourquoi utilisons-nous des cookies ?</h2>
+                        <p class="mb-4 text-gray-700">Nous utilisons des cookies pour :</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Assurer le bon fonctionnement du site</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Mémoriser vos préférences</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Analyser l'usage du site et améliorer nos services</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Personnaliser le contenu et les publicités</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mb-10">
+                        <h2 class="text-xl font-bold mb-4 text-blue-800">4. Gestion des cookies</h2>
+                        <p class="mb-4 text-gray-700">Vous pouvez contrôler et gérer les cookies via les paramètres de votre navigateur :</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <a href="https://support.google.com/chrome/answer/95647" target="_blank" class="browser-card">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fab fa-chrome text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Google Chrome</span>
+                                    <p class="text-sm text-gray-500">Paramètres > Confidentialité et sécurité</p>
+                                </div>
+                            </a>
+                            
+                            <a href="https://support.mozilla.org/fr/kb/cookies" target="_blank" class="browser-card">
+                                <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+                                    <i class="fab fa-firefox text-2xl text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Mozilla Firefox</span>
+                                    <p class="text-sm text-gray-500">Options > Vie privée et sécurité</p>
+                                </div>
+                            </a>
+                            
+                            <a href="https://support.apple.com/fr-fr/guide/safari/sfri11471/mac" target="_blank" class="browser-card">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fab fa-safari text-2xl text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Apple Safari</span>
+                                    <p class="text-sm text-gray-500">Préférences > Confidentialité</p>
+                                </div>
+                            </a>
+                            
+                            <a href="https://support.microsoft.com/fr-fr/microsoft-edge/supprimer-les-cookies-dans-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" class="browser-card">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fab fa-edge text-2xl text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Microsoft Edge</span>
+                                    <p class="text-sm text-gray-500">Paramètres > Cookies et autorisations</p>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <p class="text-gray-700">
+                            Notez que la désactivation des cookies peut affecter certaines fonctionnalités du site et votre expérience utilisateur.
+                        </p>
+                    </section>
+
+                    <section class="mb-6">
+                        <h2 class="text-xl font-bold mb-4 text-blue-800">5. Consentement</h2>
+                        <p class="text-gray-700 mb-4">
+                            En poursuivant votre navigation sur notre site, vous acceptez l'utilisation des cookies 
+                            conformément à cette politique. Vous pouvez modifier vos préférences à tout moment via notre 
+                            <a href="#" id="show-banner" class="text-blue-600 hover:underline font-medium">bannière de consentement</a>.
+                        </p>
+                        
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <h3 class="font-semibold text-gray-800 mb-3">Vos préférences actuelles :</h3>
+                            <div class="flex items-center justify-between">
+                                <div id="consent-status" class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                                    Chargement...
+                                </div>
+                                <button id="update-consent" class="text-blue-600 hover:text-blue-800 font-medium flex items-center">
+                                    <i class="fas fa-sync-alt mr-2"></i>Modifier
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bannière de consentement aux cookies -->
+    <div id="cookie-banner" class="cookie-banner fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 z-50">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-3 md:mb-0 md:mr-6">
+                    <p class="font-medium mb-1">Nous utilisons des cookies pour améliorer votre expérience</p>
+                    <p class="text-gray-300 text-sm">
+                        En cliquant sur "Accepter", vous consentez à l'utilisation de tous les cookies conformément à notre 
+                        <a href="cookies.html" class="text-blue-300 hover:text-blue-100 underline">politique des cookies</a>.
+                    </p>
+                </div>
+                <div class="flex space-x-3">
+                    <button id="cookie-deny" class="consent-btn bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded transition-all">
+                        Refuser
+                    </button>
+                    <button id="cookie-settings" class="consent-btn bg-blue-800 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded transition-all">
+                        Personnaliser
+                    </button>
+                    <button id="cookie-accept" class="consent-btn bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 px-4 rounded transition-all">
+                        Accepter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <a href="index.html" class="text-2xl font-bold flex items-center">
+                            <i class="fas fa-home mr-2"></i>
+                            <span>CONDE-Logement</span>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Légal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="CGU.html" class="hover:text-blue-300">Conditions d'utilisation</a></li>
+                        <li><a href="confidentialite.html" class="hover:text-blue-300">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html" class="text-blue-300 font-medium">Politique des cookies</a></li>
+                        <li><a href="mentions.html" class="hover:text-blue-300">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2023 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu mobile
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // Gestion des cookies
+            const cookieBanner = document.getElementById('cookie-banner');
+            const cookieAccept = document.getElementById('cookie-accept');
+            const cookieDeny = document.getElementById('cookie-deny');
+            const cookieSettings = document.getElementById('cookie-settings');
+            const showBannerBtn = document.getElementById('show-banner');
+            const updateConsentBtn = document.getElementById('update-consent');
+            const consentStatus = document.getElementById('consent-status');
+            
+            // Vérifier si le consentement a déjà été donné
+            function getConsent() {
+                return localStorage.getItem('cookieConsent');
+            }
+            
+            // Mettre à jour l'affichage du statut de consentement
+            function updateConsentStatus() {
+                const consent = getConsent();
+                if (consent === 'accepted') {
+                    consentStatus.textContent = 'Tous les cookies acceptés';
+                    consentStatus.className = 'px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium';
+                } else if (consent === 'denied') {
+                    consentStatus.textContent = 'Cookies refusés';
+                    consentStatus.className = 'px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium';
+                } else if (consent === 'custom') {
+                    consentStatus.textContent = 'Préférences personnalisées';
+                    consentStatus.className = 'px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium';
+                } else {
+                    consentStatus.textContent = 'Aucune préférence enregistrée';
+                    consentStatus.className = 'px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium';
+                }
+            }
+            
+            // Afficher la bannière
+            function showCookieBanner() {
+                if (cookieBanner) {
+                    cookieBanner.classList.add('show');
+                    document.body.style.marginBottom = cookieBanner.offsetHeight + 'px';
+                }
+            }
+            
+            // Cacher la bannière
+            function hideCookieBanner() {
+                if (cookieBanner) {
+                    cookieBanner.classList.remove('show');
+                    document.body.style.marginBottom = '0';
+                }
+            }
+            
+            // Gestion du consentement
+            function setConsent(value) {
+                localStorage.setItem('cookieConsent', value);
+                hideCookieBanner();
+                updateConsentStatus();
+                
+                // Afficher une notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Vos préférences cookies ont été enregistrées</span>
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(20px)';
+                    setTimeout(() => document.body.removeChild(notification), 300);
+                }, 3000);
+            }
+            
+            // Événements
+            if (cookieAccept) cookieAccept.addEventListener('click', () => setConsent('accepted'));
+            if (cookieDeny) cookieDeny.addEventListener('click', () => setConsent('denied'));
+            if (cookieSettings) cookieSettings.addEventListener('click', () => {
+                alert("Page de personnalisation des cookies - En développement");
+                setConsent('custom');
+            });
+            
+            if (showBannerBtn) showBannerBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showCookieBanner();
+            });
+            
+            if (updateConsentBtn) updateConsentBtn.addEventListener('click', () => {
+                showCookieBanner();
+            });
+            
+            // Vérifier le consentement au chargement
+            if (!getConsent()) {
+                // Attendre un peu avant d'afficher la bannière
+                setTimeout(showCookieBanner, 1500);
+            }
+            
+            // Mettre à jour l'affichage du statut
+            updateConsentStatus();
+        });
+    </script>
+</body>
+</html>

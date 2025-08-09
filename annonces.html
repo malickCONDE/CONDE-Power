@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces Immobilières | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .property-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #f0f7ff;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .property-image {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-container {
+            height: 400px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .pagination-btn.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .heart-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .heart-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .favorite .heart-icon {
+            color: #ef4444;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation améliorée -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="h-10">
+                <a href="index.html" class="ml-2 text-xl font-bold">CONDE-Logement</a>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="annonces.html" class="text-blue-300 font-semibold">Annonces</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-5 py-2 rounded-lg hover:bg-blue-50 font-semibold">Inscription</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div class="lg:hidden hidden bg-blue-700 py-4" id="mobile-menu">
+            <div class="container mx-auto px-4 flex flex-col space-y-3">
+                <a href="index.html" class="hover:text-blue-200">Accueil</a>
+                <a href="annonces.html" class="text-blue-300 font-semibold">Annonces</a>
+                <a href="publier.html" class="hover:text-blue-200">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200">Contact</a>
+                <div class="border-t border-blue-600 pt-3 mt-3">
+                    <a href="connexion.html" class="block mb-2 hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                    <a href="inscription.html" class="block bg-white text-blue-800 px-4 py-2 rounded-lg hover:bg-blue-50 font-semibold text-center">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section de recherche et filtres -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-blue-900">Trouvez votre logement idéal</h1>
+                <p class="text-gray-600 mt-2">124 annonces disponibles à travers la Guinée</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-600 hidden md:block">Trier par :</span>
+                    <select class="border rounded-lg px-4 py-2 bg-white focus:ring-2 focus:ring-blue-500">
+                        <option>Pertinence</option>
+                        <option>Prix croissant</option>
+                        <option>Prix décroissant</option>
+                        <option>Surface</option>
+                        <option>Plus récentes</option>
+                    </select>
+                </div>
+                <button id="toggle-map" class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">
+                    <i class="fas fa-map"></i> <span class="hidden md:inline">Voir la carte</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Filtres latéraux -->
+            <div class="lg:col-span-1">
+                <div class="filter-section p-5">
+                    <h3 class="font-bold text-lg mb-5 text-blue-900">Filtrer les annonces</h3>
+                    
+                    <!-- Type de transaction -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Type de transaction</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Location <span class="text-gray-500">(86)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Vente <span class="text-gray-500">(38)</span></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Type de bien -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Type de bien</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Appartement <span class="text-gray-500">(72)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Maison <span class="text-gray-500">(42)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Studio <span class="text-gray-500">(18)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Terrain <span class="text-gray-500">(12)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span class="flex-1">Immeuble <span class="text-gray-500">(5)</span></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Prix -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Prix</h4>
+                        <div class="grid grid-cols-2 gap-4 mb-3">
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Min (GNF)</label>
+                                <input type="number" placeholder="0" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Max (GNF)</label>
+                                <input type="number" placeholder="1 000 000" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Surface -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Surface (m²)</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Min</label>
+                                <input type="number" placeholder="0" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Max</label>
+                                <input type="number" placeholder="200" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chambres -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Nombre de pièces</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="px-4 py-2 border rounded-lg hover:bg-blue-50">Studio</button>
+                            <button class="px-4 py-2 border rounded-lg hover:bg-blue-50">1</button>
+                            <button class="px-4 py-2 border rounded-lg bg-blue-100 text-blue-800 border-blue-300">2</button>
+                            <button class="px-4 py-2 border rounded-lg hover:bg-blue-50">3</button>
+                            <button class="px-4 py-2 border rounded-lg hover:bg-blue-50">4+</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Équipements -->
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-3">Équipements</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span>Balcon/Terrasse</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span>Parking</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span>Ascenseur</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" class="rounded-full h-5 w-5 text-blue-600">
+                                <span>Piscine</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-medium">
+                        <i class="fas fa-filter mr-2"></i> Appliquer les filtres
+                    </button>
+                </div>
+                
+                <!-- Mini carte -->
+                <div class="mt-6 filter-section p-5">
+                    <h3 class="font-bold text-lg mb-4 text-blue-900">Recherche par localisation</h3>
+                    <div class="map-container">
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i class="fas fa-map-marked-alt text-5xl text-blue-700 mb-4"></i>
+                                <h3 class="text-xl font-bold text-blue-900 mb-2">Carte des propriétés</h3>
+                                <p class="text-gray-700 mb-4">
+                                    Visualisez toutes nos annonces sur la carte interactive
+                                </p>
+                                <button id="show-map" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-medium">
+                                    Ouvrir la carte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Liste des annonces -->
+            <div class="lg:col-span-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="annonces-list">
+                    <!-- Annonce 1 -->
+                    <div class="property-card fade-in">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Appartement Conakry" class="property-image">
+                            <span class="badge bg-blue-600 text-white">À louer</span>
+                            <div class="absolute top-3 right-3 bg-white/90 rounded-full w-10 h-10 flex items-center justify-center text-gray-800 heart-icon cursor-pointer" data-id="1">
+                                <i class="far fa-heart text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-blue-900">Appartement lumineux - Tombolia cité</h3>
+                                <span class="text-xl font-bold text-blue-600">850 000 GNF/mois</span>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Tombolia, Conakry
+                            </p>
+                            
+                            <div class="flex flex-wrap mb-4">
+                                <span class="feature-badge">
+                                    <i class="fas fa-home text-blue-600 mr-1"></i> Appartement
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-ruler-combined text-blue-600 mr-1"></i> 45 m²
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-bed text-blue-600 mr-1"></i> 2 chambres
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-700 mb-6">
+                                Bel appartement de 45m² avec deux chambres, cuisine équipée et proche transports en commun. Parfait pour couple ou colocataires.
+                            </p>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">
+                                    <i class="far fa-calendar-alt mr-1"></i> Publiée le 17/07/2025
+                                </span>
+                                <a href="annonce-details.html" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                    Voir détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Annonce 2 -->
+                    <div class="property-card fade-in">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Maison Conakry" class="property-image">
+                            <span class="badge bg-green-600 text-white">À vendre</span>
+                            <div class="absolute top-3 right-3 bg-white/90 rounded-full w-10 h-10 flex items-center justify-center text-red-500 heart-icon favorite cursor-pointer" data-id="2">
+                                <i class="fas fa-heart text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-blue-900">Maison avec jardin - Nongo</h3>
+                                <span class="text-xl font-bold text-green-600">420 000 000 GNF</span>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Nongo, Conakry
+                            </p>
+                            
+                            <div class="flex flex-wrap mb-4">
+                                <span class="feature-badge">
+                                    <i class="fas fa-home text-blue-600 mr-1"></i> Maison
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-ruler-combined text-blue-600 mr-1"></i> 110 m²
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-bed text-blue-600 mr-1"></i> 4 chambres
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-tree text-blue-600 mr-1"></i> Jardin
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-700 mb-6">
+                                Maison de ville rénovée avec jardin arboré et garage. Proche centre-ville et commodités. Parfait pour famille.
+                            </p>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">
+                                    <i class="far fa-calendar-alt mr-1"></i> Publiée le 17/07/2025
+                                </span>
+                                <a href="annonce-details.html" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                    Voir détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Annonce 3 -->
+                    <div class="property-card fade-in">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Villa Labé" class="property-image">
+                            <span class="badge bg-green-600 text-white">À vendre</span>
+                            <div class="absolute top-3 right-3 bg-white/90 rounded-full w-10 h-10 flex items-center justify-center text-gray-800 heart-icon cursor-pointer" data-id="3">
+                                <i class="far fa-heart text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-blue-900">Villa de prestige - Labé</h3>
+                                <span class="text-xl font-bold text-green-600">580 000 000 GNF</span>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Centre-ville, Labé
+                            </p>
+                            
+                            <div class="flex flex-wrap mb-4">
+                                <span class="feature-badge">
+                                    <i class="fas fa-home text-blue-600 mr-1"></i> Villa
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-ruler-combined text-blue-600 mr-1"></i> 280 m²
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-bed text-blue-600 mr-1"></i> 5 chambres
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-swimming-pool text-blue-600 mr-1"></i> Piscine
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-700 mb-6">
+                                Somptueuse villa de standing avec piscine et jardin paysagé. Sécurité 24/7, garage pour 2 voitures, domotique.
+                            </p>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">
+                                    <i class="far fa-calendar-alt mr-1"></i> Publiée le 17/07/2025
+                                </span>
+                                <a href="annonce-details.html" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                    Voir détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Annonce 4 -->
+                    <div class="property-card fade-in">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Terrain Dubréka" class="property-image">
+                            <span class="badge bg-green-600 text-white">À vendre</span>
+                            <div class="absolute top-3 right-3 bg-white/90 rounded-full w-10 h-10 flex items-center justify-center text-red-500 heart-icon favorite cursor-pointer" data-id="4">
+                                <i class="fas fa-heart text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-blue-900">Terrain constructible - Dubréka</h3>
+                                <span class="text-xl font-bold text-green-600">75 000 000 GNF</span>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Zone résidentielle, Dubréka
+                            </p>
+                            
+                            <div class="flex flex-wrap mb-4">
+                                <span class="feature-badge">
+                                    <i class="fas fa-vector-square text-blue-600 mr-1"></i> Terrain
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-ruler-combined text-blue-600 mr-1"></i> 500 m²
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-bolt text-blue-600 mr-1"></i> Électricité
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="fas fa-tint text-blue-600 mr-1"></i> Eau
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-700 mb-6">
+                                Terrain plat et constructible avec accès à l'eau et l'électricité. Situé dans une zone en plein développement.
+                            </p>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">
+                                    <i class="far fa-calendar-alt mr-1"></i> Publiée le 17/07/2025
+                                </span>
+                                <a href="annonce-details.html" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                    Voir détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="mt-8 flex justify-center">
+                    <nav class="flex items-center gap-2">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn hover:bg-gray-100">2</button>
+                        <button class="pagination-btn hover:bg-gray-100">3</button>
+                        <span class="px-2 text-gray-500">...</span>
+                        <button class="pagination-btn hover:bg-gray-100">8</button>
+                        <button class="pagination-btn hover:bg-gray-100">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carte en plein écran (cachée par défaut) -->
+    <div id="fullscreen-map" class="hidden fixed inset-0 z-50 bg-white">
+        <div class="absolute top-4 right-4 z-50">
+            <button id="close-map" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100">
+                <i class="fas fa-times text-gray-800 text-xl"></i>
+            </button>
+        </div>
+        <div id="map" class="h-full w-full"></div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="h-10">
+                        <span class="ml-2 text-xl font-bold">CONDE-Logement</span>
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                        <li><a href="investissement.html" class="hover:text-blue-300">Investissement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex flex-wrap justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script>
+        // Menu mobile toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Gestion de la carte
+        document.getElementById('toggle-map').addEventListener('click', function() {
+            document.getElementById('fullscreen-map').classList.remove('hidden');
+            initMap();
+        });
+        
+        document.getElementById('show-map').addEventListener('click', function() {
+            document.getElementById('fullscreen-map').classList.remove('hidden');
+            initMap();
+        });
+        
+        document.getElementById('close-map').addEventListener('click', function() {
+            document.getElementById('fullscreen-map').classList.add('hidden');
+        });
+        
+        function initMap() {
+            const map = L.map('map').setView([9.6412, -13.5784], 8); // Centré sur la Guinée
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            
+            // Ajout de marqueurs (exemple)
+            L.marker([9.6412, -13.5784]).addTo(map) // Conakry
+                .bindPopup('<b>Appartement Conakry</b><br>850 000 GNF/mois')
+                .openPopup();
+                
+            L.marker([10.6568, -14.6164]).addTo(map) // Kindia
+                .bindPopup('<b>Maison Kindia</b><br>320 000 000 GNF');
+                
+            L.marker([11.3167, -12.2833]).addTo(map) // Labé
+                .bindPopup('<b>Villa Labé</b><br>580 000 000 GNF');
+        }
+        
+        // Favoris
+        document.querySelectorAll('.heart-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                this.classList.toggle('favorite');
+                const heart = this.querySelector('i');
+                
+                if (this.classList.contains('favorite')) {
+                    heart.classList.remove('far', 'fa-heart');
+                    heart.classList.add('fas', 'fa-heart', 'text-red-500');
+                } else {
+                    heart.classList.remove('fas', 'fa-heart', 'text-red-500');
+                    heart.classList.add('far', 'fa-heart');
+                }
+            });
+        });
+        
+        // Animation pour les cartes de propriété
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription confirmée | CONDE-Logement</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            max-height: 100%;
+            max-width: 180px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .confirmation-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .check-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .check-circle::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #10b981;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #f0f7ff;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        
+        .next-steps {
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container">
+                <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="logo">
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section principale -->
+    <main class="flex-grow">
+        <div class="hero-section text-white py-16">
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6">Bienvenue dans la communauté MOUSTAPHA Logement</h1>
+                <p class="text-lg max-w-2xl mx-auto mb-8">Votre inscription a été confirmée avec succès</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-12 -mt-16">
+            <div class="confirmation-card mx-auto">
+                <div class="bg-blue-700 text-white p-6 text-center">
+                    <div class="check-circle">
+                        <i class="fas fa-check text-white text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mt-4">Compte créé avec succès</h2>
+                </div>
+                
+                <div class="p-8">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">
+                            Bienvenue <span id="user-name" class="text-blue-700"></span> !
+                        </h3>
+                        <p class="text-gray-600">
+                            Votre compte a été créé avec succès et est maintenant actif.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-5 rounded-xl mb-8 flex items-start">
+                        <i class="fas fa-envelope text-blue-600 text-xl mt-1 mr-4"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Email de confirmation envoyé</p>
+                            <p class="text-gray-600 mt-1">
+                                Un email de confirmation a été envoyé à <span id="user-email" class="font-medium text-blue-700"></span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps p-6 mb-8">
+                        <h4 class="font-bold text-lg text-blue-800 mb-4">Prochaines étapes</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Complétez votre profil utilisateur</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Découvrez nos propriétés exclusives</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Enregistrez vos recherches préférées</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-plus-circle text-blue-500 mt-1 mr-3"></i>
+                                <span>Publiez votre première annonce</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="index.html" class="bg-white border border-blue-600 text-blue-700 px-6 py-3 rounded-lg hover:bg-blue-50 font-medium text-center transition-colors">
+                            <i class="fas fa-home mr-2"></i> Page d'accueil
+                        </a>
+                        <a href="mon-compte.html" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-medium text-center transition-colors">
+                            <i class="fas fa-user-circle mr-2"></i> Accéder à mon compte
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <p class="text-gray-500 text-sm">
+                            Vous n'avez pas reçu l'email ? 
+                            <a href="#" class="text-blue-600 hover:underline font-medium">
+                                <i class="fas fa-redo mr-1"></i> Renvoyer l'email
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer les paramètres d'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const email = urlParams.get('email') || "exemple@email.com";
+            const firstname = urlParams.get('firstname') || "Cher client";
+            
+            // Afficher les données utilisateur
+            document.getElementById('user-name').textContent = firstname;
+            document.getElementById('user-email').textContent = email;
+            
+            // Animation du cercle de confirmation
+            const checkCircle = document.querySelector('.check-circle');
+            setTimeout(() => {
+                checkCircle.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    checkCircle.style.transform = 'scale(1)';
+                }, 300);
+            }, 500);
+            
+            // Gestion du renvoi d'email
+            document.querySelector('a[href="#"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                const emailElement = document.getElementById('user-email');
+                alert(`Un nouvel email de confirmation a été envoyé à ${emailElement.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>

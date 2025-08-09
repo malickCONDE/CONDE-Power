@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déconnexion | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#3b82f6',
+                        accent: '#ff6b6b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            max-width: 180px;
+            object-fit: contain;
+        }
+        
+        .wave-bg {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .wave-bg::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .logout-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .logout-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .logout-icon::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #ff6b6b;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(255, 107, 107, 0.2);
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .confirmation-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out forwards;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+            animation: countdownPulse 1s infinite alternate;
+        }
+        
+        @keyframes countdownPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Barre de navigation -->
+    <nav class="bg-primary text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container">
+                <a href="index.html" class="flex items-center">
+                    <!-- Remplacez "logo.png" par le chemin de votre logo -->
+                    <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo CONDE-Logement" class="logo-img">
+                </a>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200 font-medium">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200 font-medium">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center bg-blue-700 px-3 py-1 rounded-full">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    <span>Moussa Camara</span>
+                </div>
+            </div>
+            
+            <button class="lg:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div class="lg:hidden hidden bg-blue-700 px-4 py-3" id="mobile-menu">
+            <a href="index.html" class="block py-2 hover:text-blue-200">Accueil</a>
+            <a href="louer.html" class="block py-2 hover:text-blue-200">Louer</a>
+            <a href="acheter.html" class="block py-2 hover:text-blue-200">Acheter</a>
+            <a href="publier.html" class="block py-2 hover:text-blue-200">Publier</a>
+            <a href="contact.html" class="block py-2 hover:text-blue-200">Contact</a>
+            <a href="mon-compte.html" class="block py-2 hover:text-blue-200">Mon compte</a>
+        </div>
+    </nav>
+
+    <!-- Section principale -->
+    <main class="flex-grow flex items-center justify-center py-12 px-4 wave-bg">
+        <div class="logout-card p-8 md:p-10 text-center">
+            <div class="logout-icon mb-6">
+                <i class="fas fa-sign-out-alt text-white text-3xl"></i>
+            </div>
+            
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Déconnexion</h1>
+            <p class="text-gray-600 mb-6 max-w-md mx-auto">
+                Vous êtes sur le point de vous déconnecter de votre compte CONDE-Logement. 
+                Êtes-vous sûr de vouloir continuer ?
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                <button id="logout-btn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Oui, me déconnecter
+                </button>
+                <a href="mon-compte.html" class="btn-cancel">
+                    <i class="fas fa-times mr-2"></i> Non, annuler
+                </a>
+            </div>
+            
+            <div class="pt-6 border-t border-gray-200">
+                <p class="text-sm text-gray-600 mb-3">Problème de compte ?</p>
+                <a href="contact.html" class="text-blue-600 hover:underline font-medium">
+                    <i class="fas fa-headset mr-1"></i> Contactez notre support
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <a href="index.html" class="flex items-center">
+                            <!-- Logo dans le footer - même que dans le header -->
+                            <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo CONDE-Logement" class="logo-img">
+                        </a>
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Légal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="CGU.html" class="hover:text-blue-300">Conditions d'utilisation</a></li>
+                        <li><a href="confidentialite.html" class="hover:text-blue-300">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html" class="hover:text-blue-300">Cookies</a></li>
+                        <li><a href="mentions.html" class="hover:text-blue-300">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu mobile
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // Gestion de la déconnexion
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            logoutBtn.addEventListener('click', function() {
+                // Sauvegarder le texte original
+                const originalText = logoutBtn.innerHTML;
+                
+                // Afficher un loader
+                logoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Déconnexion en cours...';
+                logoutBtn.classList.add('cursor-not-allowed', 'opacity-75');
+                logoutBtn.disabled = true;
+                
+                // Simuler une requête API de déconnexion
+                setTimeout(() => {
+                    // Effacer le token JWT/localStorage
+                    localStorage.removeItem('authToken');
+                    sessionStorage.removeItem('userData');
+                    
+                    // Message de confirmation
+                    const confirmationDiv = document.createElement('div');
+                    confirmationDiv.className = 'confirmation-card p-8 text-center';
+                    confirmationDiv.innerHTML = `
+                        <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
+                            <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-3">Déconnexion réussie</h2>
+                        <p class="text-gray-600 mb-6">
+                            Vous avez été déconnecté avec succès de votre compte CONDE-Logement.
+                        </p>
+                        <div class="mt-6 mb-8">
+                            <p class="text-gray-500 mb-2">Vous serez redirigé vers l'accueil dans :</p>
+                            <div class="countdown-number">5</div>
+                        </div>
+                        <a href="index.html" class="btn-cancel inline-block">
+                            <i class="fas fa-home mr-2"></i> Retour à l'accueil maintenant
+                        </a>
+                    `;
+                    
+                    // Remplacer le contenu
+                    const mainContent = document.querySelector('main');
+                    mainContent.innerHTML = '';
+                    mainContent.appendChild(confirmationDiv);
+                    
+                    // Redirection automatique après 5 secondes
+                    let seconds = 5;
+                    const countdownElement = confirmationDiv.querySelector('.countdown-number');
+                    
+                    const countdownInterval = setInterval(() => {
+                        seconds--;
+                        countdownElement.textContent = seconds;
+                        
+                        if (seconds <= 0) {
+                            clearInterval(countdownInterval);
+                            window.location.href = 'index.html';
+                        }
+                    }, 1000);
+                    
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

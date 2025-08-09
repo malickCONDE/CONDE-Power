@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides d'achat | CONDE-Logement</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            max-height: 100%;
+            max-width: 180px;
+        }
+        
+        .guide-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            height: 100%;
+        }
+        
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #f0f7ff;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #1e3a8a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+            cursor: pointer;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: #64748b;
+            padding-top: 15px;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .guide-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container">
+                <img src="Images/LOGO.png" alt="Logo CONDE-Logement" class="logo">
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200 font-medium">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200 font-medium">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="guides.html" class="text-blue-200 font-medium border-b-2 border-blue-200">Guides</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-5 py-2 rounded-lg hover:bg-blue-50 font-semibold">Inscription</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-white py-20">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Guides d'achat immobilier</h1>
+                <p class="text-xl mb-8">Tout ce que vous devez savoir pour acheter votre propriété en Guinée</p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#etapes" class="bg-white text-blue-800 px-8 py-3 rounded-lg hover:bg-blue-50 font-semibold text-lg">
+                        <i class="fas fa-list-ol mr-2"></i> Étapes d'achat
+                    </a>
+                    <a href="#calculateur" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold text-lg">
+                        <i class="fas fa-calculator mr-2"></i> Calculateur
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Guides populaires -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Guides populaires</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Nos guides les plus consultés pour vous aider dans votre projet d'achat</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Guide 1 -->
+                <div class="guide-card fade-in">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1673&q=80" alt="Guide financement" class="guide-image">
+                        <span class="badge bg-blue-600 text-white">Financement</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Obtenir un crédit immobilier</h3>
+                        </div>
+                        
+                        <div class="flex flex-wrap mb-4">
+                            <span class="category-badge">
+                                <i class="fas fa-euro-sign text-blue-600 mr-1"></i> Financement
+                            </span>
+                            <span class="category-badge">
+                                <i class="fas fa-file-contract text-blue-600 mr-1"></i> Banques
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Guide complet pour comprendre les différentes options de financement, les taux d'intérêt et les démarches pour obtenir un crédit immobilier en Guinée.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="far fa-clock mr-1"></i> Lecture: 8 min
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Lire le guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 2 -->
+                <div class="guide-card fade-in">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Guide visite" class="guide-image">
+                        <span class="badge bg-green-600 text-white">Visite</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Bien visiter une propriété</h3>
+                        </div>
+                        
+                        <div class="flex flex-wrap mb-4">
+                            <span class="category-badge">
+                                <i class="fas fa-home text-blue-600 mr-1"></i> Visite
+                            </span>
+                            <span class="category-badge">
+                                <i class="fas fa-search text-blue-600 mr-1"></i> Inspection
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Liste de contrôle et conseils pratiques pour ne rien oublier lors de la visite d'une propriété. Apprenez à repérer les défauts cachés et les signaux d'alerte.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="far fa-clock mr-1"></i> Lecture: 6 min
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Lire le guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 3 -->
+                <div class="guide-card fade-in">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Guide juridique" class="guide-image">
+                        <span class="badge bg-purple-600 text-white">Juridique</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Les étapes juridiques d'un achat</h3>
+                        </div>
+                        
+                        <div class="flex flex-wrap mb-4">
+                            <span class="category-badge">
+                                <i class="fas fa-balance-scale text-blue-600 mr-1"></i> Juridique
+                            </span>
+                            <span class="category-badge">
+                                <i class="fas fa-file-signature text-blue-600 mr-1"></i> Contrat
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Comprenez le processus juridique d'acquisition d'un bien immobilier en Guinée : de l'offre d'achat à l'enregistrement de l'acte notarié.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="far fa-clock mr-1"></i> Lecture: 10 min
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Lire le guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Étapes d'achat -->
+    <section id="etapes" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Les 6 étapes pour acheter votre propriété</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Un processus clair et sécurisé pour votre acquisition immobilière</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Étape 1 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Définir votre projet</h3>
+                    <p class="text-gray-700">
+                        Déterminez votre budget, le type de bien recherché, la localisation et vos besoins spécifiques. Cette étape cruciale orientera toute votre recherche.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Évaluer votre capacité d'emprunt</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Choisir entre neuf ou ancien</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Identifier les quartiers prioritaires</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Étape 2 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Recherche de biens</h3>
+                    <p class="text-gray-700">
+                        Utilisez notre plateforme pour trouver les propriétés correspondant à vos critères. Consultez les annonces, planifiez des visites et comparez les options.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Utiliser nos filtres avancés</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Créer des alertes email</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Consulter les prix du marché</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Étape 3 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Visites et choix</h3>
+                    <p class="text-gray-700">
+                        Organisez des visites des biens sélectionnés. Soyez attentif aux détails et n'hésitez pas à poser des questions sur l'état du bien et son environnement.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Vérifier l'état du bien</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Évaluer le quartier</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Négocier le prix</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Étape 4 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">4</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Financement</h3>
+                    <p class="text-gray-700">
+                        Si besoin, obtenez votre prêt immobilier. Comparez les offres des banques et finalisez votre dossier de financement.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Comparer les taux d'intérêt</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Négocier les frais de dossier</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Obtenir une offre de prêt</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Étape 5 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">5</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Signature du compromis</h3>
+                    <p class="text-gray-700">
+                        Une fois le bien choisi, signez un compromis de vente avec le vendeur. Ce document engage les deux parties et fixe les conditions de la vente.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Faire vérifier le compromis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Verser un acompte</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Inclure des conditions suspensives</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Étape 6 -->
+                <div class="step-card fade-in">
+                    <div class="step-number">6</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Signature définitive</h3>
+                    <p class="text-gray-700">
+                        Finalisez l'achat devant notaire. Cette étape marque le transfert de propriété et le paiement du solde du prix.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Payer les frais de notaire</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Signer l'acte authentique</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Obtenir les clés</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculateur -->
+    <section id="calculateur" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Calculateur d'emprunt</h2>
+                    <p class="text-gray-700 mb-6">
+                        Estimez votre capacité d'emprunt et simulez vos mensualités en fonction de votre apport personnel, de la durée du prêt et des taux d'intérêt actuels.
+                    </p>
+                    
+                    <div class="calculator-card">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Montant du prêt (GNF)</label>
+                            <input type="range" min="10000000" max="1000000000" value="250000000" class="w-full" id="loanAmount">
+                            <div class="flex justify-between mt-1">
+                                <span>10M</span>
+                                <span id="loanAmountValue" class="font-bold">250,000,000 GNF</span>
+                                <span>1B</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Taux d'intérêt (%)</label>
+                            <input type="range" min="1" max="10" step="0.1" value="5.5" class="w-full" id="interestRate">
+                            <div class="flex justify-between mt-1">
+                                <span>1%</span>
+                                <span id="interestRateValue" class="font-bold">5.5%</span>
+                                <span>10%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Durée (années)</label>
+                            <input type="range" min="5" max="30" value="15" class="w-full" id="loanTerm">
+                            <div class="flex justify-between mt-1">
+                                <span>5 ans</span>
+                                <span id="loanTermValue" class="font-bold">15 ans</span>
+                                <span>30 ans</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <h3 class="font-bold text-lg mb-2">Mensualité estimée</h3>
+                            <p class="text-2xl font-bold text-blue-800" id="monthlyPayment">2,043,000 GNF</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-blue-50 p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Conseils pour votre financement</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-percentage text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Taux d'intérêt actuels</h4>
+                                    <p class="text-gray-700">Les taux moyens en Guinée varient entre 4.5% et 7% selon les banques et votre profil d'emprunteur.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-hand-holding-usd text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Apport personnel</h4>
+                                    <p class="text-gray-700">Un apport de 20% à 30% du prix d'achat augmente vos chances d'obtenir un prêt et améliore les conditions.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-file-alt text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Documents requis</h4>
+                                    <p class="text-gray-700">Préparez vos 3 dernières fiches de paie, avis d'imposition, pièce d'identité et justificatifs de domicile.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-balance-scale text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Ratio d'endettement</h4>
+                                    <p class="text-gray-700">Vos mensualités ne devraient pas dépasser 33% de vos revenus mensuels pour un prêt accordé.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="mt-8 inline-block bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-medium">
+                            <i class="fas fa-download mr-2"></i> Télécharger notre guide financement
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Questions fréquentes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Trouvez les réponses aux questions les plus posées sur l'achat immobilier</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quels sont les frais supplémentaires lors d'un achat immobilier ?</span>
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Outre le prix d'achat, prévoyez :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Frais de notaire (environ 8-10% du prix pour l'ancien)</li>
+                            <li>Commission d'agence si vous passez par un professionnel</li>
+                            <li>Frais de dossier bancaire</li>
+                            <li>Taxe de publicité foncière</li>
+                            <li>Coût des garanties (hypothèque, caution)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Comment vérifier la légalité d'une propriété en Guinée ?</span>
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Il est essentiel de :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Demander le titre foncier original</li>
+                            <li>Vérifier l'identité du vendeur et sa capacité à vendre</li>
+                            <li>Consulter le cadastre pour vérifier les limites</li>
+                            <li>Rechercher d'éventuelles hypothèques ou saisies</li>
+                            <li>Faire vérifier les documents par un notaire</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quelle est la durée moyenne d'un crédit immobilier ?</span>
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>En Guinée, les durées de crédit varient généralement :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Pour les résidents : 15 à 25 ans</li>
+                            <li>Pour les non-résidents : 10 à 15 ans</li>
+                            <li>Les durées plus longues permettent des mensualités plus basses mais un coût total plus élevé</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Dois-je faire inspecter le bien avant d'acheter ?</span>
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, une inspection professionnelle est recommandée pour :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Détecter d'éventuels problèmes structurels</li>
+                            <li>Vérifier l'état des installations électriques et de plomberie</li>
+                            <li>Évaluer les travaux nécessaires et leur coût</li>
+                            <li>Négocier le prix en connaissance de cause</li>
+                            <li>Éviter les mauvaises surprises après l'achat</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quelle est la différence entre compromis et acte définitif ?</span>
+                        <i class="fas fa-chevron-down text-blue-600"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Le compromis de vente :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Acte préparatoire signé avant l'acte définitif</li>
+                            <li>Engage l'acheteur et le vendeur</li>
+                            <li>Précise le prix et les conditions de vente</li>
+                            <li>Inclut généralement un délai pour obtenir le financement</li>
+                        </ul>
+                        <p class="mt-3">L'acte définitif :</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Acte authentique signé devant notaire</li>
+                            <li>Transfère officiellement la propriété</li>
+                            <li>L'acheteur paie le solde du prix</li>
+                            <li>Le vendeur remet les clés</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="Images/LOGO.png" alt="Logo MOUSTAPHA Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="guides.html" class="text-blue-300">Guides d'achat</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                        <li><a href="investissement.html" class="hover:text-blue-300">Investissement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation pour les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Délai pour les animations
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.fade-in');
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 300);
+            
+            // Calculateur d'emprunt
+            const loanAmount = document.getElementById('loanAmount');
+            const interestRate = document.getElementById('interestRate');
+            const loanTerm = document.getElementById('loanTerm');
+            const loanAmountValue = document.getElementById('loanAmountValue');
+            const interestRateValue = document.getElementById('interestRateValue');
+            const loanTermValue = document.getElementById('loanTermValue');
+            const monthlyPayment = document.getElementById('monthlyPayment');
+            
+            function formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+            
+            function calculatePayment() {
+                const amount = parseFloat(loanAmount.value);
+                const rate = parseFloat(interestRate.value) / 100 / 12;
+                const term = parseFloat(loanTerm.value) * 12;
+                
+                if (rate === 0) {
+                    const payment = amount / term;
+                    monthlyPayment.textContent = formatNumber(Math.round(payment)) + ' GNF';
+                } else {
+                    const x = Math.pow(1 + rate, term);
+                    const payment = (amount * x * rate) / (x - 1);
+                    monthlyPayment.textContent = formatNumber(Math.round(payment)) + ' GNF';
+                }
+            }
+            
+            loanAmount.addEventListener('input', function() {
+                loanAmountValue.textContent = formatNumber(this.value) + ' GNF';
+                calculatePayment();
+            });
+            
+            interestRate.addEventListener('input', function() {
+                interestRateValue.textContent = this.value + '%';
+                calculatePayment();
+            });
+            
+            loanTerm.addEventListener('input', function() {
+                loanTermValue.textContent = this.value + ' ans';
+                calculatePayment();
+            });
+            
+            // Initial calculation
+            calculatePayment();
+            
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

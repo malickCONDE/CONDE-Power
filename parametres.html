@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres du compte | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo {
+            max-height: 40px;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #93c5fd;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .sidebar-link {
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+        
+        .sidebar-link:hover {
+            background-color: #f0f7ff;
+            transform: translateX(5px);
+        }
+        
+        .sidebar-link.active {
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: 500;
+        }
+        
+        .settings-tab {
+            padding: 12px 16px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .settings-tab.active {
+            border-bottom-color: #1e40af;
+            color: #1e40af;
+        }
+        
+        .settings-tab:hover:not(.active) {
+            color: #3b82f6;
+            border-bottom-color: #93c5fd;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .input-field:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+        
+        .password-strength {
+            height: 6px;
+            border-radius: 3px;
+            background: #e5e7eb;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .password-strength-meter {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .session-item {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .session-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3b82f6;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation harmonisée -->
+    <nav class="bg-blue-800 text-white py-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo CONDE-Logement" class="logo mr-3">
+                <a href="index.html" class="text-xl font-bold">CONDE-Logement</a>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link hover:text-blue-200">Accueil</a>
+                <a href="annonces.html" class="nav-link hover:text-blue-200">Annonces</a>
+                <a href="publier.html" class="nav-link hover:text-blue-200">Publier</a>
+                <a href="mon-compte.html" class="nav-link hover:text-blue-200">Mon Compte</a>
+                <a href="apropos.html" class="nav-link hover:text-blue-200">À propos</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative group">
+                    <button class="flex items-center space-x-2">
+                        <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                             alt="Profil" class="w-8 h-8 rounded-full object-cover">
+                        <span>Malick C.</span>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+                        <a href="mon-compte.html" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Mon profil</a>
+                        <a href="mes-annonces.html" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Mes annonces</a>
+                        <a href="parametres.html" class="block px-4 py-2 text-gray-800 hover:bg-blue-50">Paramètres</a>
+                        <div class="border-t border-gray-200"></div>
+                        <a href="deconnexion.html" class="block px-4 py-2 text-red-600 hover:bg-red-50">Déconnexion</a>
+                    </div>
+                </div>
+            </div>
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="md:hidden hidden bg-blue-700 mt-2 p-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 hover:text-blue-200">Accueil</a>
+            <a href="annonces.html" class="block py-2 hover:text-blue-200">Annonces</a>
+            <a href="publier.html" class="block py-2 hover:text-blue-200">Publier</a>
+            <a href="mon-compte.html" class="block py-2 hover:text-blue-200">Mon Compte</a>
+            <a href="apropos.html" class="block py-2 hover:text-blue-200">À propos</a>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container mx-auto py-8 px-4">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar harmonisée -->
+            <aside class="md:w-1/4">
+                <div class="card p-6 mb-6">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="relative mb-4">
+                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Photo de profil" class="w-24 h-24 rounded-full object-cover border-4 border-blue-100">
+                            <button class="absolute bottom-0 right-0 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700">
+                                <i class="fas fa-camera text-sm"></i>
+                            </button>
+                        </div>
+                        <h2 class="text-xl font-bold">Malick CONDE</h2>
+                        <p class="text-gray-600 text-sm">Membre depuis Juillet 2025</p>
+                        <div class="mt-3 flex space-x-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Vérifié</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Pro Actif</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-2">
+                        <a href="mon-compte.html" class="sidebar-link flex items-center space-x-3 p-3">
+                            <i class="fas fa-user-circle w-5 text-blue-600"></i>
+                            <span>Profil</span>
+                        </a>
+                        <a href="mes-fovoris.html" class="sidebar-link flex items-center space-x-3 p-3">
+                            <i class="fas fa-heart w-5 text-pink-500"></i>
+                            <span>Favoris (12)</span>
+                        </a>
+                        <a href="mes-alertes.html" class="sidebar-link flex items-center space-x-3 p-3">
+                            <i class="fas fa-bell w-5 text-yellow-500"></i>
+                            <span>Alertes (3)</span>
+                        </a>
+                        <a href="mes-messages.html" class="sidebar-link flex items-center space-x-3 p-3">
+                            <i class="fas fa-envelope w-5 text-indigo-500"></i>
+                            <span>Messages</span>
+                            <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">5</span>
+                        </a>
+                        <a href="mes-annonces.html" class="sidebar-link flex items-center space-x-3 p-3">
+                            <i class="fas fa-home w-5 text-green-500"></i>
+                            <span>Mes annonces (2)</span>
+                        </a>
+                        <a href="parametres.html" class="sidebar-link active flex items-center space-x-3 p-3">
+                            <i class="fas fa-cog w-5 text-gray-500"></i>
+                            <span>Paramètres</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Progression du profil -->
+                <div class="card p-6">
+                    <h3 class="font-bold mb-4">Complétion du profil</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2 text-lg"></i>
+                            <div>
+                                <p>Email confirmé</p>
+                                <p class="text-xs text-gray-500">malickconde2015@gmail.com</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2 text-lg"></i>
+                            <div>
+                                <p>Téléphone ajouté</p>
+                                <p class="text-xs text-gray-500">+224 627 10 50 89</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-exclamation-circle text-yellow-500 mr-2 text-lg"></i>
+                            <div>
+                                <p>Pièce d'identité non vérifiée</p>
+                                <a href="#" class="text-blue-600 text-xs hover:underline">Vérifier maintenant</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Section des paramètres -->
+            <div class="md:w-3/4">
+                <div class="card p-6 mb-6">
+                    <h1 class="text-2xl font-bold mb-6">Paramètres du compte</h1>
+                    
+                    <!-- Onglets améliorés -->
+                    <div class="border-b border-gray-200 mb-6">
+                        <nav class="flex flex-wrap gap-2 md:gap-4">
+                            <button class="settings-tab active" data-tab="profil">
+                                <i class="fas fa-user-circle mr-2"></i> Profil
+                            </button>
+                            <button class="settings-tab" data-tab="securite">
+                                <i class="fas fa-shield-alt mr-2"></i> Sécurité
+                            </button>
+                            <button class="settings-tab" data-tab="notifications">
+                                <i class="fas fa-bell mr-2"></i> Notifications
+                            </button>
+                            <button class="settings-tab" data-tab="confidentialite">
+                                <i class="fas fa-lock mr-2"></i> Confidentialité
+                            </button>
+                            <button class="settings-tab" data-tab="preferences">
+                                <i class="fas fa-cog mr-2"></i> Préférences
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Section Profil -->
+                    <div id="profil-tab" class="settings-content active fade-in">
+                        <h2 class="text-xl font-bold mb-6">Informations personnelles</h2>
+                        <form id="profile-form" class="space-y-6">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <div class="flex-1 input-group">
+                                    <label class="input-label">Prénom</label>
+                                    <input type="text" value="Malick" class="input-field">
+                                </div>
+                                <div class="flex-1 input-group">
+                                    <label class="input-label">Nom</label>
+                                    <input type="text" value="CONDE" class="input-field">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Email</label>
+                                <input type="email" value="malickconde2015@gmail.com" class="input-field bg-gray-100" readonly>
+                                <p class="text-xs text-gray-500 mt-2">Pour modifier votre email, contactez le support</p>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Téléphone</label>
+                                <div class="flex">
+                                    <select class="w-24 px-3 py-3 border border-r-0 rounded-l-lg bg-gray-50">
+                                        <option>+224</option>
+                                        <option>+232</option>
+                                        <option>+226</option>
+                                        <option>+227</option>
+                                    </select>
+                                    <input type="tel" value="627 105 089" class="flex-1 input-field rounded-l-none">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Photo de profil</label>
+                                <div class="flex items-center mt-2">
+                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" 
+                                         alt="Profil" class="w-20 h-20 rounded-full mr-4 border-2 border-blue-200">
+                                    <div>
+                                        <button type="button" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 mr-2">
+                                            <i class="fas fa-camera mr-1"></i> Changer
+                                        </button>
+                                        <button type="button" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-md">
+                                            <i class="fas fa-trash mr-1"></i> Supprimer
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">À propos de moi</label>
+                                <textarea class="input-field h-32">Je suis propriétaire de plusieurs biens immobiliers en Guinée et je cherche à développer mon portefeuille. Passionné par l'architecture et le design d'intérieur.</textarea>
+                            </div>
+
+                            <div class="pt-4 flex justify-between">
+                                <button type="reset" class="bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-md">
+                                    Annuler les modifications
+                                </button>
+                                <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 flex items-center">
+                                    <i class="fas fa-save mr-2"></i> Enregistrer
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Section Sécurité -->
+                    <div id="securite-tab" class="settings-content hidden fade-in">
+                        <h2 class="text-xl font-bold mb-6">Sécurité du compte</h2>
+                        <div class="space-y-8">
+                            <div class="input-group">
+                                <h3 class="font-medium mb-4">Mot de passe</h3>
+                                <button id="change-password-btn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                    <i class="fas fa-key mr-2"></i> Changer le mot de passe
+                                </button>
+                                
+                                <!-- Formulaire pour changer le mot de passe -->
+                                <div id="password-form" class="mt-6 space-y-4 hidden">
+                                    <div class="input-group">
+                                        <label class="input-label">Mot de passe actuel</label>
+                                        <input type="password" class="input-field">
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="input-label">Nouveau mot de passe</label>
+                                        <input type="password" id="new-password" class="input-field">
+                                        <div class="password-strength mt-2">
+                                            <div id="password-strength-meter" class="password-strength-meter bg-red-500"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-500 mt-2">
+                                            Votre mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="input-label">Confirmer le nouveau mot de passe</label>
+                                        <input type="password" class="input-field">
+                                    </div>
+                                    <div class="flex justify-end gap-3">
+                                        <button type="button" id="cancel-password" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md">
+                                            Annuler
+                                        </button>
+                                        <button type="button" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                            Mettre à jour
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <h3 class="font-medium mb-4">Authentification à deux facteurs</h3>
+                                <div class="flex items-center justify-between bg-blue-50 p-4 rounded-lg">
+                                    <div>
+                                        <p class="font-medium">Protégez votre compte avec une couche de sécurité supplémentaire</p>
+                                        <p class="text-sm text-gray-600">Actuellement désactivé</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="mt-4 bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                                    <p class="text-sm text-yellow-700 flex items-start">
+                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                        L'authentification à deux facteurs ajoute une sécurité supplémentaire à votre compte en demandant un second code lors de la connexion.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <h3 class="font-medium mb-4">Sessions actives</h3>
+                                <p class="text-sm text-gray-600 mb-4">Voici les appareils actuellement connectés à votre compte.</p>
+                                <div class="space-y-3">
+                                    <div class="session-item flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <i class="fab fa-windows text-blue-600 mr-2"></i>
+                                                <p class="font-medium">Windows 10 • Chrome</p>
+                                            </div>
+                                            <p class="text-sm text-gray-600">Conakry, GUINEE • 12 Decembre 2025, 14:32</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-green-600 text-sm font-medium flex items-center">
+                                                <i class="fas fa-circle text-xs mr-1"></i> Actif
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="session-item flex items-center justify-between p-4">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <i class="fab fa-apple text-gray-700 mr-2"></i>
+                                                <p class="font-medium">iPhone 13 • Safari</p>
+                                            </div>
+                                            <p class="text-sm text-gray-600">Conakry, GUINEE • 10 Decembre 2025, 09:15</p>
+                                        </div>
+                                        <button class="text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-sign-out-alt mr-1"></i> Déconnecter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Notifications -->
+                    <div id="notifications-tab" class="settings-content hidden fade-in">
+                        <h2 class="text-xl font-bold mb-6">Préférences de notifications</h2>
+                        <p class="text-gray-600 mb-6">Personnalisez la façon dont vous recevez les notifications de CONDE-Logement.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Notifications par email</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between py-3 border-b">
+                                        <div>
+                                            <p class="font-medium">Nouveaux messages</p>
+                                            <p class="text-sm text-gray-600">Recevoir un email lorsque vous recevez un nouveau message</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between py-3 border-b">
+                                        <div>
+                                            <p class="font-medium">Alertes personnalisées</p>
+                                            <p class="text-sm text-gray-600">Recevoir des alertes pour les nouveaux biens correspondant à vos critères</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between py-3">
+                                        <div>
+                                            <p class="font-medium">Offres spéciales</p>
+                                            <p class="text-sm text-gray-600">Recevoir des offres promotionnelles et des nouvelles de CONDE-Logement</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Notifications push</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between py-3 border-b">
+                                        <div>
+                                            <p class="font-medium">Nouveaux messages</p>
+                                            <p class="text-sm text-gray-600">Recevoir une notification lorsque vous recevez un nouveau message</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between py-3">
+                                        <div>
+                                            <p class="font-medium">Activité sur vos annonces</p>
+                                            <p class="text-sm text-gray-600">Notifications pour les visites, favoris et messages sur vos biens</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 flex justify-end">
+                                <button class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">
+                                    <i class="fas fa-save mr-2"></i> Enregistrer les préférences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Confidentialité -->
+                    <div id="confidentialite-tab" class="settings-content hidden fade-in">
+                        <h2 class="text-xl font-bold mb-6">Confidentialité et données</h2>
+                        <p class="text-gray-600 mb-6">Contrôlez votre vie privée et la manière dont nous utilisons vos données.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Visibilité du profil</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-start py-3 border-b">
+                                        <div class="flex-1">
+                                            <p class="font-medium">Profil public</p>
+                                            <p class="text-sm text-gray-600">Rendre votre profil visible par d'autres utilisateurs et propriétaires</p>
+                                        </div>
+                                        <label class="switch mt-1">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-start py-3">
+                                        <div class="flex-1">
+                                            <p class="font-medium">Numéro de téléphone</p>
+                                            <p class="text-sm text-gray-600">Afficher votre numéro de téléphone sur vos annonces</p>
+                                        </div>
+                                        <label class="switch mt-1">
+                                            <input type="checkbox">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Données personnelles</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="py-3 border-b">
+                                        <p class="font-medium">Télécharger vos données</p>
+                                        <p class="text-sm text-gray-600 mb-3">Téléchargez une copie de vos données personnelles que nous détenons</p>
+                                        <button class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-md text-sm">
+                                            <i class="fas fa-download mr-2"></i> Demander un rapport
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="py-3">
+                                        <p class="font-medium">Supprimer votre compte</p>
+                                        <p class="text-sm text-gray-600 mb-3">Cette action est définitive et supprimera toutes vos données de notre plateforme</p>
+                                        <button class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-md text-sm">
+                                            <i class="fas fa-trash mr-2"></i> Supprimer mon compte
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Préférences -->
+                    <div id="preferences-tab" class="settings-content hidden fade-in">
+                        <h2 class="text-xl font-bold mb-6">Préférences du compte</h2>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Langue et région</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="input-group">
+                                        <label class="input-label">Langue</label>
+                                        <select class="input-field">
+                                            <option>Français</option>
+                                            <option>English</option>
+                                            <option>Español</option>
+                                            <option>Português</option>
+                                            <option>العربية</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label class="input-label">Devise</label>
+                                        <select class="input-field">
+                                            <option>Franc Guinéen (GNF)</option>
+                                            <option>Euro (EUR)</option>
+                                            <option>Dollar US (USD)</option>
+                                            <option>Franc CFA (XOF)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label class="input-label">Fuseau horaire</label>
+                                        <select class="input-field">
+                                            <option>(GMT+0:00) Monrovia, Reykjavik</option>
+                                            <option selected>(GMT+0:00) Abidjan, Dakar</option>
+                                            <option>(GMT+1:00) Paris, Bruxelles</option>
+                                            <option>(GMT+1:00) Lagos, Kinshasa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg border border-gray-200 p-6">
+                                <h3 class="font-medium mb-4">Préférences d'affichage</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between py-3 border-b">
+                                        <div>
+                                            <p class="font-medium">Mode sombre</p>
+                                            <p class="text-sm text-gray-600">Activer l'interface en mode sombre</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between py-3">
+                                        <div>
+                                            <p class="font-medium">Densité d'affichage</p>
+                                            <p class="text-sm text-gray-600">Ajuster l'espacement des éléments</p>
+                                        </div>
+                                        <div>
+                                            <select class="input-field w-auto">
+                                                <option>Par défaut</option>
+                                                <option>Compact</option>
+                                                <option>Confortable</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 flex justify-end">
+                                <button class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">
+                                    <i class="fas fa-save mr-2"></i> Enregistrer les préférences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page harmonisé -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo CONDE-Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                        <li><a href="mon-compte.html" class="hover:text-blue-300">Mon Compte</a></li>
+                        <li><a href="apropos.html" class="hover:text-blue-300">À propos</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE-logement.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex flex-wrap justify-center gap-4 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion des onglets
+        document.querySelectorAll('.settings-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Désactiver tous les onglets
+                document.querySelectorAll('.settings-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Activer l'onglet courant
+                this.classList.add('active');
+                
+                // Masquer tous les contenus
+                document.querySelectorAll('.settings-content').forEach(c => {
+                    c.classList.add('hidden');
+                    c.classList.remove('active');
+                });
+                
+                // Afficher le contenu correspondant
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                const content = document.getElementById(tabId);
+                content.classList.remove('hidden');
+                content.classList.add('active');
+                
+                // Ajouter une animation
+                content.classList.remove('fade-in');
+                setTimeout(() => {
+                    content.classList.add('fade-in');
+                }, 10);
+            });
+        });
+
+        // Gestion du changement de mot de passe
+        const changePasswordBtn = document.getElementById('change-password-btn');
+        const passwordForm = document.getElementById('password-form');
+        const cancelPasswordBtn = document.getElementById('cancel-password');
+        
+        if (changePasswordBtn && passwordForm) {
+            changePasswordBtn.addEventListener('click', function() {
+                passwordForm.classList.toggle('hidden');
+            });
+        }
+        
+        if (cancelPasswordBtn && passwordForm) {
+            cancelPasswordBtn.addEventListener('click', function() {
+                passwordForm.classList.add('hidden');
+            });
+        }
+
+        // Validation du formulaire de profil
+        const profileForm = document.getElementById('profile-form');
+        if (profileForm) {
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Simuler un chargement
+                const submitBtn = profileForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Enregistrement...';
+                submitBtn.disabled = true;
+                
+                // Simulation de sauvegarde
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Créer un message de succès
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-fadeIn';
+                    successMsg.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Vos modifications ont été enregistrées avec succès';
+                    document.body.appendChild(successMsg);
+                    
+                    // Supprimer le message après 3 secondes
+                    setTimeout(() => {
+                        successMsg.remove();
+                    }, 3000);
+                }, 1500);
+            });
+        }
+
+        // Menu mobile
+        document.getElementById('menu-toggle')?.addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Indicateur de force du mot de passe
+        const newPasswordInput = document.getElementById('new-password');
+        const passwordStrengthMeter = document.getElementById('password-strength-meter');
+        
+        if (newPasswordInput && passwordStrengthMeter) {
+            newPasswordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                
+                // Longueur minimale
+                if (password.length >= 8) strength += 25;
+                
+                // Contient des lettres minuscules
+                if (/[a-z]/.test(password)) strength += 25;
+                
+                // Contient des lettres majuscules
+                if (/[A-Z]/.test(password)) strength += 25;
+                
+                // Contient des chiffres
+                if (/[0-9]/.test(password)) strength += 25;
+                
+                // Mettre à jour la barre
+                passwordStrengthMeter.style.width = strength + '%';
+                
+                // Changer la couleur
+                if (strength < 50) {
+                    passwordStrengthMeter.className = 'password-strength-meter bg-red-500';
+                } else if (strength < 75) {
+                    passwordStrengthMeter.className = 'password-strength-meter bg-yellow-500';
+                } else {
+                    passwordStrengthMeter.className = 'password-strength-meter bg-green-500';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

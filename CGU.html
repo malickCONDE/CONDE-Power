@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions Générales d'Utilisation | CONDE-Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cgu-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cgu-header::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section-title::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 24px;
+            width: 6px;
+            background: #3b82f6;
+            border-radius: 3px;
+        }
+        
+        .nav-sticky {
+            position: sticky;
+            top: 20px;
+            align-self: start;
+        }
+        
+        .toc-link {
+            display: block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .toc-link:hover {
+            background: #dbeafe;
+            padding-left: 20px;
+        }
+        
+        .toc-link.active {
+            background: #3b82f6;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-top:hover {
+            background: #1e3a8a;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="h-10">
+                <a href="index.html" class="ml-2 text-xl font-bold">CONDE-Logement</a>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="annonces.html" class="hover:text-blue-200 font-medium">Annonces</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-5 py-2 rounded-lg hover:bg-blue-50 font-semibold">Inscription</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div class="lg:hidden hidden bg-blue-700 py-4" id="mobile-menu">
+            <div class="container mx-auto px-4 flex flex-col space-y-3">
+                <a href="index.html" class="hover:text-blue-200">Accueil</a>
+                <a href="annonces.html" class="hover:text-blue-200">Annonces</a>
+                <a href="publier.html" class="hover:text-blue-200">Publier</a>
+                <a href="contact.html" class="hover:text-blue-200">Contact</a>
+                <div class="border-t border-blue-600 pt-3 mt-3">
+                    <a href="connexion.html" class="block mb-2 hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                    <a href="inscription.html" class="block bg-white text-blue-800 px-4 py-2 rounded-lg hover:bg-blue-50 font-semibold text-center">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- En-tête de la page CGU -->
+    <header class="cgu-header text-white py-16">
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Conditions Générales d'Utilisation</h1>
+            <p class="text-xl mb-6 max-w-2xl mx-auto">Dernière mise à jour : 17/07/2025</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="#table-of-contents" class="bg-white text-blue-800 px-6 py-3 rounded-lg hover:bg-blue-50 font-medium">
+                    <i class="fas fa-list mr-2"></i> Table des matières
+                </a>
+                <a href="#contact" class="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-lg font-medium">
+                    <i class="fas fa-question-circle mr-2"></i> Questions ?
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="container mx-auto py-12 px-4">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Table des matières -->
+            <div class="lg:w-1/4">
+                <div class="bg-white rounded-xl shadow-md p-6 nav-sticky">
+                    <h2 id="table-of-contents" class="text-xl font-bold mb-4 text-blue-900">Table des matières</h2>
+                    <nav>
+                        <a href="#section-1" class="toc-link">1. Objet des CGU</a>
+                        <a href="#section-2" class="toc-link">2. Accès au service</a>
+                        <a href="#section-3" class="toc-link">3. Responsabilités</a>
+                        <a href="#section-4" class="toc-link">4. Contenu des annonces</a>
+                        <a href="#section-5" class="toc-link">5. Propriété intellectuelle</a>
+                        <a href="#section-6" class="toc-link">6. Données personnelles</a>
+                        <a href="#section-7" class="toc-link">7. Modification des CGU</a>
+                        <a href="#section-8" class="toc-link">8. Loi applicable et litiges</a>
+                    </nav>
+                    
+                    <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                        <h3 class="font-bold mb-2">À lire aussi</h3>
+                        <ul class="space-y-2">
+                            <li><a href="confidentialite.html" class="text-blue-600 hover:underline"><i class="fas fa-shield-alt mr-2"></i> Politique de confidentialité</a></li>
+                            <li><a href="cookies.html" class="text-blue-600 hover:underline"><i class="fas fa-cookie-bite mr-2"></i> Politique des cookies</a></li>
+                            <li><a href="mentions.html" class="text-blue-600 hover:underline"><i class="fas fa-balance-scale mr-2"></i> Mentions légales</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contenu des CGU -->
+            <div class="lg:w-3/4">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-8">
+                        <p class="text-lg mb-6">
+                            Bienvenue sur CONDE-Logement ! Les présentes Conditions Générales d'Utilisation (CGU) régissent votre utilisation de notre plateforme de mise en relation immobilière.
+                        </p>
+                        
+                        <section id="section-1" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">1. Objet des CGU</h2>
+                            <p class="mb-4">
+                                Les présentes Conditions Générales d'Utilisation (CGU) régissent l'utilisation de la plateforme MOUSTAPHA-Logement (ci-après "la Plateforme"), service de mise en relation entre propriétaires/bailleur et chercheurs de logement.
+                            </p>
+                            <p class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                                Toute utilisation de la Plateforme implique l'acceptation sans réserve des présentes CGU.
+                            </p>
+                        </section>
+
+                        <section id="section-2" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">2. Accès au service</h2>
+                            <p class="mb-4">
+                                La Plateforme est accessible gratuitement à tout utilisateur disposant d'un accès à Internet. Les coûts relatifs à l'accès (fournisseur d'accès, matériel informatique) sont à la charge de l'utilisateur.
+                            </p>
+                            <p>
+                                L'utilisateur doit s'assurer d'avoir la capacité juridique de contracter ou, pour les mineurs, d'avoir obtenu l'autorisation d'un représentant légal.
+                            </p>
+                        </section>
+
+                        <section id="section-3" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">3. Responsabilités</h2>
+                            
+                            <div class="mb-6">
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800">3.1. Responsabilités de MOUSTAPHA-Logement</h3>
+                                <p class="mb-4">
+                                    La Plateforme agit comme un intermédiaire technique. Nous ne garantissons pas l'exactitude des annonces publiées et ne sommes pas responsables des transactions entre utilisateurs.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800">3.2. Responsabilités des utilisateurs</h3>
+                                <p class="mb-2">
+                                    Les utilisateurs s'engagent à :
+                                </p>
+                                <ul class="list-disc pl-6 mb-4 space-y-2">
+                                    <li>Fournir des informations exactes et à jour</li>
+                                    <li>Respecter les lois en vigueur</li>
+                                    <li>Ne pas publier de contenu illicite ou trompeur</li>
+                                    <li>Ne pas utiliser la Plateforme à des fins frauduleuses</li>
+                                    <li>Respecter les droits des autres utilisateurs</li>
+                                </ul>
+                                <p class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                    Tout manquement à ces obligations peut entraîner la suspension ou la résiliation de votre compte.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section id="section-4" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">4. Contenu des annonces</h2>
+                            <p class="mb-4">
+                                Les annonces doivent :
+                            </p>
+                            <ul class="list-disc pl-6 mb-4 space-y-2">
+                                <li>Être rédigées en français</li>
+                                <li>Présenter un bien réellement disponible</li>
+                                <li>Inclure des photos représentatives</li>
+                                <li>Ne pas contenir de discriminations illégales</li>
+                                <li>Préciser clairement le prix et les conditions</li>
+                                <li>Respecter la réglementation en vigueur</li>
+                            </ul>
+                            <p class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                                Nous nous réservons le droit de supprimer toute annonce non conforme sans préavis.
+                            </p>
+                        </section>
+
+                        <section id="section-5" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">5. Propriété intellectuelle</h2>
+                            <p class="mb-4">
+                                La Plateforme et son contenu (logos, design, textes, structure) sont protégés par les droits de propriété intellectuelle. Toute reproduction non autorisée est interdite.
+                            </p>
+                            <p>
+                                En publiant une annonce, l'utilisateur garantit disposer des droits nécessaires sur les photos et textes fournis et autorise MOUSTAPHA-Logement à les utiliser sur la plateforme.
+                            </p>
+                        </section>
+
+                        <section id="section-6" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">6. Données personnelles</h2>
+                            <p class="mb-4">
+                                Les données personnelles sont traitées conformément à notre <a href="confidentialite.html" class="text-blue-600 hover:underline font-medium">Politique de confidentialité</a> et au RGPD.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <i class="fas fa-user-shield text-2xl text-blue-600 mb-2"></i>
+                                    <h3 class="font-bold mb-1">Vos droits</h3>
+                                    <p class="text-sm">Accès, rectification, suppression, portabilité, limitation</p>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <i class="fas fa-database text-2xl text-blue-600 mb-2"></i>
+                                    <h3 class="font-bold mb-1">Sécurité</h3>
+                                    <p class="text-sm">Nous protégeons vos données avec des mesures techniques et organisationnelles</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="section-7" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">7. Modification des CGU</h2>
+                            <p class="mb-4">
+                                Nous pouvons modifier ces CGU à tout moment. La version en vigueur est celle accessible sur la Plateforme.
+                            </p>
+                            <p>
+                                En cas de modification importante, nous informerons les utilisateurs par email ou via la Plateforme.
+                            </p>
+                        </section>
+
+                        <section id="section-8" class="mb-10 scroll-mt-24">
+                            <h2 class="text-2xl font-bold mb-4 text-blue-900 section-title">8. Loi applicable et litiges</h2>
+                            <p class="mb-4">
+                                Les présentes CGU sont régies par le droit guinéen. En cas de litige, les tribunaux Guinéens seront compétents.
+                            </p>
+                            <p id="contact">
+                                Avant toute action en justice, nous encourageons les utilisateurs à nous contacter à <a href="mailto:contact@moustapha-logement.com" class="text-blue-600 hover:underline font-medium">contact@moustapha-logement.com</a> pour trouver une solution amiable.
+                            </p>
+                        </section>
+
+                        <div class="border-t pt-6 mt-8 text-center">
+                            <p class="text-gray-600">
+                                <i class="far fa-clock mr-1"></i> Temps de lecture estimé : 8 minutes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bouton retour en haut -->
+    <a href="#" class="back-to-top hidden">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="h-10">
+                        <span class="ml-2 text-xl font-bold">CONDE-Logement</span>
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                        <li><a href="investissement.html" class="hover:text-blue-300">Investissement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Légal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="CGU.html" class="text-blue-300 font-semibold">Conditions d'utilisation</a></li>
+                        <li><a href="confidentialite.html" class="hover:text-blue-300">Politique de confidentialité</a></li>
+                        <li><a href="cookies.html" class="hover:text-blue-300">Cookies</a></li>
+                        <li><a href="mentions.html" class="hover:text-blue-300">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Table of contents highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.toc-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

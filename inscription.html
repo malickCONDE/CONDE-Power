@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | CONDE Logement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            max-height: 100%;
+            max-width: 180px;
+        }
+        
+        .wave-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wave-bg::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .property-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .password-strength-bar {
+            height: 4px;
+            border-radius: 2px;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .requirement-item {
+            transition: color 0.3s ease;
+        }
+        
+        .requirement-item.valid {
+            color: #10B981;
+        }
+        
+        .account-type-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .account-type-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .account-type-btn:hover {
+            background: #f3f4f6;
+        }
+        
+        .account-type-btn.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .account-type-btn i {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .account-type-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        /* Styles pour la section de connexion */
+        #login-section {
+            display: none;
+        }
+        
+        .login-card {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Animation pour les notifications */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .notification {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        
+        /* Transition entre les sections */
+        .section-transition {
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-700 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="logo-container">
+                <img src="Images/LOGO.png" alt="Logo CONDE Logement" class="logo">
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200">Publier une annonce</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="hover:text-blue-200"><i class="fas fa-user"></i>><a href="connexion.html">Connexion</a></button>
+                <button onclick="showRegisterSection()" class="bg-white text-blue-700 px-4 py-2 rounded-md hover:bg-blue-50 font-semibold underline">Inscription</button>
+            </div>
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="md:hidden hidden bg-blue-800 mt-2 p-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 hover:text-blue-200">Accueil</a>
+            <a href="louer.html" class="block py-2 hover:text-blue-200">Louer</a>
+            <a href="acheter.html" class="block py-2 hover:text-blue-200">Acheter</a>
+            <a href="publier.html" class="block py-2 hover:text-blue-200">Publier une annonce</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section bg-gradient-to-r from-blue-800 to-blue-900 text-white py-16 wave-bg">
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 id="main-title" class="text-4xl md:text-5xl font-bold mb-6">Rejoignez CONDE Logement</h1>
+            <p id="main-subtitle" class="text-xl mb-8">Accédez à des milliers d'annonces et publiez vos propres biens immobiliers</p>
+        </div>
+    </header>
+
+    <!-- Section Inscription -->
+    <main class="container mx-auto py-12 px-4">
+        <!-- Section d'inscription -->
+        <div id="register-section" class="section-transition">
+            <div class="max-w-3xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Carte d'avantages -->
+                <div class="property-card bg-gradient-to-br from-blue-50 to-white">
+                    <div class="p-8">
+                        <h2 class="text-2xl font-bold text-blue-900 mb-6">Pourquoi s'inscrire ?</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-home text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Accès complet aux annonces</h3>
+                                    <p class="text-gray-700">Consultez toutes les propriétés disponibles en Guinée</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-bell text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Alertes personnalisées</h3>
+                                    <p class="text-gray-700">Soyez notifié des nouvelles annonces correspondant à vos critères</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-plus-circle text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Publiez vos annonces</h3>
+                                    <p class="text-gray-700">Mettez en ligne vos biens immobiliers gratuitement</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-heart text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Listes de favoris</h3>
+                                    <p class="text-gray-700">Enregistrez vos propriétés préférées pour plus tard</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <div class="flex">
+                                <i class="fas fa-quote-left text-blue-600 text-2xl mr-3"></i>
+                                <p class="text-gray-700 italic">
+                                    "Grâce à CONDE Logement, j'ai trouvé ma maison idéale en moins d'une semaine. 
+                                    La plateforme est intuitive et les propriétés sont bien décrites."
+                                </p>
+                            </div>
+                            <div class="flex items-center mt-4">
+                                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-12 h-12"></div>
+                                <div class="ml-3">
+                                    <h4 class="font-bold">Moussa Camara</h4>
+                                    <p class="text-sm text-gray-600">Nouveau propriétaire à Conakry</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire d'inscription -->
+                <div class="property-card">
+                    <div class="p-8">
+                        <h2 class="text-2xl font-bold text-blue-900 mb-6">Créez votre compte</h2>
+                        
+                        <!-- Sélection du type de compte -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Je suis</label>
+                            <div class="account-type-container" id="account-type-container">
+                                <button type="button" class="account-type-btn" data-type="admin">
+                                    <i class="fas fa-user-shield"></i>
+                                    Administrateur
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="proprietaire">
+                                    <i class="fas fa-house-user"></i>
+                                    Propriétaire
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="utilisateur">
+                                    <i class="fas fa-user"></i>
+                                    Utilisateur
+                                </button>
+                            </div>
+                            <div id="account-type-error" class="account-type-error">
+                                Veuillez sélectionner votre type de compte
+                            </div>
+                            <input type="hidden" id="account-type" name="account-type" value="">
+                        </div>
+                        
+                        <!-- Formulaire d'inscription -->
+                        <form id="register-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="firstname" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                                    <input type="text" id="firstname" name="firstname" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                           placeholder="Jean">
+                                </div>
+                                <div>
+                                    <label for="lastname" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                                    <input type="text" id="lastname" name="lastname" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                           placeholder="Dupont">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Adresse email</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                       placeholder="votre@email.com">
+                            </div>
+
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+                                <div class="relative">
+                                    <input type="password" id="password" name="password" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all pr-10"
+                                           placeholder="••••••••">
+                                    <button type="button" id="toggle-password" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-2 w-full bg-gray-200 rounded-full overflow-hidden">
+                                    <div id="password-strength-bar" class="password-strength-bar h-2"></div>
+                                </div>
+                                <ul id="password-requirements" class="mt-3 text-sm text-gray-600 space-y-2">
+                                    <li class="requirement-item flex items-center" data-requirement="length">
+                                        <i class="fas fa-circle mr-2 text-xs"></i> 8 caractères minimum
+                                    </li>
+                                    <li class="requirement-item flex items-center" data-requirement="uppercase">
+                                        <i class="fas fa-circle mr-2 text-xs"></i> 1 majuscule
+                                    </li>
+                                    <li class="requirement-item flex items-center" data-requirement="number">
+                                        <i class="fas fa-circle mr-2 text-xs"></i> 1 chiffre
+                                    </li>
+                                    <li class="requirement-item flex items-center" data-requirement="special">
+                                        <i class="fas fa-circle mr-2 text-xs"></i> 1 caractère spécial
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
+                                <input type="password" id="confirm-password" name="confirm-password" required 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                       placeholder="••••••••">
+                                <div id="password-match" class="mt-1 text-sm"></div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="terms" name="terms" type="checkbox" required 
+                                           class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="terms" class="font-medium text-gray-700">J'accepte les <a href="#" class="text-blue-600 hover:underline">Conditions Générales</a> et la <a href="#" class="text-blue-600 hover:underline">Politique de Confidentialité</a></label>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="newsletter" name="newsletter" type="checkbox" 
+                                           class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="newsletter" class="font-medium text-gray-700">Je souhaite recevoir des offres exclusives par email</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submit-btn" disabled
+                                    class="w-full bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-4 rounded-lg hover:from-blue-800 hover:to-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all font-medium disabled:opacity-70 disabled:cursor-not-allowed">
+                                Créer mon compte
+                            </button>
+                        </form>
+
+                        <!-- Lien vers connexion -->
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-600">
+                                Déjà un compte ? 
+                                <button onclick="showLoginSection()" class="font-medium text-blue-600 hover:underline">Se connecter</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section de connexion (cachée par défaut) -->
+        <div id="login-section" class="section-transition hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="property-card login-card">
+                    <div class="p-8">
+                        <h2 class="text-2xl font-bold text-blue-900 mb-6">Connectez-vous à votre compte</h2>
+                        
+                        <div id="welcome-message" class="hidden mb-6 p-4 bg-green-100 text-green-800 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span id="welcome-text">Inscription réussie ! Connectez-vous avec votre email et mot de passe.</span>
+                            </div>
+                        </div>
+                        
+                        <form id="login-form" class="space-y-6">
+                            <div>
+                                <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Adresse email</label>
+                                <input type="email" id="login-email" name="email" required 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                       placeholder="votre@email.com">
+                            </div>
+
+                            <div>
+                                <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+                                <div class="relative">
+                                    <input type="password" id="login-password" name="password" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all pr-10"
+                                           placeholder="••••••••">
+                                    <button type="button" id="toggle-login-password" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-2 text-right">
+                                    <a href="#" class="text-sm text-blue-600 hover:underline">Mot de passe oublié ?</a>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-4 rounded-lg hover:from-blue-800 hover:to-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all font-medium">
+                                Se connecter
+                            </button>
+                        </form>
+
+                        <!-- Lien vers inscription -->
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-600">
+                                Pas encore de compte ? 
+                                <button onclick="showRegisterSection()" class="font-medium text-blue-600 hover:underline">S'inscrire</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="Images/LOGO.png" alt="Logo CONDE Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">La plateforme de référence pour trouver ou proposer un logement en Guinée.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300">Publier une annonce</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Légal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="CGU.html" class="hover:text-blue-300">CGU</a></li>
+                        <li><a href="confidentialite.html" class="hover:text-blue-300">Confidentialité</a></li>
+                        <li><a href="cookies.html" class="hover:text-blue-300">Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <p class="mb-2"><i class="fas fa-envelope mr-2 text-blue-300"></i> contact@CONDE-logement.com</p>
+                    <p class="mb-2"><i class="fas fa-phone mr-2 text-blue-300"></i> 627 10 50 89</p>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt mr-2 text-blue-300"></i> Conakry, Guinée</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 mt-12 pt-8 text-center text-blue-300">
+                <p>&copy; 2025 CONDE Logement. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fonctions pour basculer entre les sections
+        function showLoginSection() {
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('main-title').textContent = 'Connectez-vous à votre compte';
+            document.getElementById('main-subtitle').textContent = 'Accédez à votre espace personnel et gérez vos propriétés';
+            
+            // Vérifier si l'utilisateur vient de s'inscrire
+            const urlParams = new URLSearchParams(window.location.search);
+            const newUser = urlParams.get('newuser');
+            const email = urlParams.get('email');
+            
+            if (newUser && email) {
+                document.getElementById('login-email').value = decodeURIComponent(email);
+                document.getElementById('welcome-message').classList.remove('hidden');
+            }
+        }
+        
+        function showRegisterSection() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('register-section').classList.remove('hidden');
+            document.getElementById('main-title').textContent = 'Rejoignez CONDE Logement';
+            document.getElementById('main-subtitle').textContent = 'Accédez à des milliers d\'annonces et publiez vos propres biens immobiliers';
+            
+            // Nettoyer les paramètres d'URL
+            if (window.location.search.includes('newuser')) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+        
+        // Fonctionnalité pour afficher/masquer le mot de passe (inscription)
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+        
+        // Fonctionnalité pour afficher/masquer le mot de passe (connexion)
+        document.getElementById('toggle-login-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('login-password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+        
+        // Validation du mot de passe en temps réel
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('password-strength-bar');
+            const requirements = document.getElementById('password-requirements');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Réinitialiser
+            strengthBar.style.width = '0%';
+            strengthBar.style.backgroundColor = '#e5e7eb';
+            
+            // Vérifier les exigences
+            const hasLength = password.length >= 8;
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            // Mettre à jour les icônes des exigences
+            updateRequirement(requirements.querySelector('[data-requirement="length"]'), hasLength);
+            updateRequirement(requirements.querySelector('[data-requirement="uppercase"]'), hasUppercase);
+            updateRequirement(requirements.querySelector('[data-requirement="number"]'), hasNumber);
+            updateRequirement(requirements.querySelector('[data-requirement="special"]'), hasSpecial);
+            
+            // Calculer la force
+            let strength = 0;
+            if (hasLength) strength += 25;
+            if (hasUppercase) strength += 25;
+            if (hasNumber) strength += 25;
+            if (hasSpecial) strength += 25;
+            
+            // Mettre à jour la barre de force
+            strengthBar.style.width = `${strength}%`;
+            if (strength < 50) {
+                strengthBar.style.backgroundColor = '#EF4444'; // Rouge
+            } else if (strength < 75) {
+                strengthBar.style.backgroundColor = '#F59E0B'; // Orange
+            } else {
+                strengthBar.style.backgroundColor = '#10B981'; // Vert
+            }
+            
+            // Vérifier la correspondance des mots de passe
+            checkPasswordMatch();
+        });
+        
+        function updateRequirement(element, isValid) {
+            if (isValid) {
+                element.classList.add('valid');
+                element.style.color = '#10B981';
+            } else {
+                element.classList.remove('valid');
+                element.style.color = '#6B7280';
+            }
+        }
+        
+        // Vérifier la correspondance des mots de passe
+        document.getElementById('confirm-password').addEventListener('input', checkPasswordMatch);
+        
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const matchElement = document.getElementById('password-match');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            if (confirmPassword.length === 0) {
+                matchElement.textContent = '';
+                matchElement.style.color = '';
+            } else if (password === confirmPassword) {
+                matchElement.textContent = '✓ Les mots de passe correspondent';
+                matchElement.style.color = '#10B981';
+                submitBtn.disabled = !isFormValid();
+            } else {
+                matchElement.textContent = '✗ Les mots de passe ne correspondent pas';
+                matchElement.style.color = '#EF4444';
+                submitBtn.disabled = true;
+            }
+        }
+        
+        // Vérifier si le formulaire est valide
+        function isFormValid() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const termsChecked = document.getElementById('terms').checked;
+            const accountType = document.getElementById('account-type').value;
+            
+            // Vérifier les exigences du mot de passe
+            const hasLength = password.length >= 8;
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            return password === confirmPassword && 
+                   hasLength && 
+                   hasUppercase && 
+                   hasNumber && 
+                   hasSpecial && 
+                   termsChecked &&
+                   accountType !== '';
+        }
+        
+        // Gestion du formulaire d'inscription
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validation du type de compte
+            const accountType = document.getElementById('account-type').value;
+            if (!accountType) {
+                document.getElementById('account-type-error').style.display = 'block';
+                return;
+            } else {
+                document.getElementById('account-type-error').style.display = 'none';
+            }
+            
+            if (!isFormValid()) {
+                alert('Veuillez remplir correctement tous les champs');
+                return;
+            }
+            
+            // Simulation d'inscription réussie
+            const formData = {
+                accountType: accountType,
+                firstname: document.getElementById('firstname').value,
+                lastname: document.getElementById('lastname').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                newsletter: document.getElementById('newsletter').checked
+            };
+            
+            console.log('Données d\'inscription:', formData);
+            
+            // Création d'une notification plus élégante
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center z-50 notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle mr-2 text-xl"></i>
+                <span>Inscription réussie ! Redirection vers la connexion...</span>
+            `;
+            document.body.appendChild(notification);
+            
+            // Masquer le formulaire pendant la transition
+            document.querySelector('.property-card').style.opacity = '0.5';
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Redirection en cours...';
+            
+            // Redirection vers la section de connexion après 3 secondes
+            setTimeout(() => {
+                // Ajouter l'email dans l'URL pour pré-remplir le champ de connexion
+                const emailParam = encodeURIComponent(formData.email);
+                window.history.pushState({}, '', `?newuser=true&email=${emailParam}`);
+                
+                // Afficher la section de connexion
+                showLoginSection();
+                
+                // Supprimer la notification
+                notification.remove();
+                
+                // Réactiver le formulaire d'inscription pour une utilisation ultérieure
+                document.querySelector('.property-card').style.opacity = '1';
+                document.getElementById('submit-btn').disabled = false;
+                document.getElementById('submit-btn').textContent = 'Créer mon compte';
+            }, 3000);
+            
+            // Supprimer la notification après 2.5 secondes
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 2500);
+        });
+        
+        // Activer/désactiver le bouton en fonction de la validité du formulaire
+        document.getElementById('register-form').addEventListener('change', function() {
+            document.getElementById('submit-btn').disabled = !isFormValid();
+        });
+        
+        // Gestion du formulaire de connexion
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Ici, vous ajouteriez la logique de connexion réelle
+            console.log('Tentative de connexion avec:', { email, password });
+            
+            // Simulation de connexion réussie
+            alert('Connexion réussie ! Redirection vers votre espace personnel...');
+            // window.location.href = 'mon-compte.html'; // Redirection après connexion
+        });
+        
+        // Menu mobile
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sélection du type de compte
+        const accountTypeBtns = document.querySelectorAll('.account-type-btn');
+        const accountTypeInput = document.getElementById('account-type');
+        const accountTypeError = document.getElementById('account-type-error');
+        
+        accountTypeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Retirer la sélection actuelle
+                accountTypeBtns.forEach(b => b.classList.remove('selected'));
+                
+                // Ajouter la sélection au bouton cliqué
+                this.classList.add('selected');
+                
+                // Mettre à jour la valeur du champ caché
+                accountTypeInput.value = this.dataset.type;
+                
+                // Masquer le message d'erreur
+                accountTypeError.style.display = 'none';
+                
+                // Activer le bouton si le formulaire est valide
+                document.getElementById('submit-btn').disabled = !isFormValid();
+            });
+        });
+        
+        // Vérifier si l'utilisateur arrive sur la page avec des paramètres newuser
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const newUser = urlParams.get('newuser');
+            
+            if (newUser) {
+                showLoginSection();
+            }
+        });
+    </script>
+</body>
+</html>

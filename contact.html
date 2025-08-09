@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous | CONDE-Logement - Plateforme immobilière Guinée</title>
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Contactez l'équipe CONDE-Logement pour toute question concernant nos services immobiliers en Guinée. Nous sommes à votre écoute.">
+    <meta name="keywords" content="contact CONDE-Logement, agence immobilière Guinée, support client Conakry, assistance immobilière">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .contact-hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.9)), 
+                        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .contact-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 1px solid #d1d5db;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .submit-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation avec logo -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Logo CONDE-Logement -->
+                <a href="index.html" class="flex items-center">
+                    <img src="Images/LOGO.png" alt="CONDE-Logement" class="h-10 mr-3">
+                    <span class="text-xl font-bold hidden md:inline">CONDE-Logement</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <a href="index.html" class="hover:text-blue-200 transition-colors duration-200">Accueil</a>
+                <a href="contact.html" class="font-semibold text-blue-200 underline">Contact</a>
+                <a href="connexion.html" class="bg-white text-blue-800 px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors duration-200">
+                    <i class="fas fa-user mr-2"></i> Connexion
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero text-white py-20">
+        <div class="container mx-auto px-4 text-center animate-fade-in">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Contactez notre équipe</h1>
+            <p class="text-xl max-w-2xl mx-auto">Nous sommes à votre disposition pour répondre à toutes vos questions immobilières</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Formulaire de contact -->
+                <div class="bg-white rounded-xl p-8 contact-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Envoyez-nous un message</h2>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstname" class="block text-gray-700 mb-2">Prénom *</label>
+                                <input type="text" id="firstname" name="firstname" required 
+                                       class="w-full px-4 py-3 rounded-lg form-input focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="lastname" class="block text-gray-700 mb-2">Nom *</label>
+                                <input type="text" id="lastname" name="lastname" required 
+                                       class="w-full px-4 py-3 rounded-lg form-input focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 rounded-lg form-input focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="w-full px-4 py-3 rounded-lg form-input focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-2">Sujet *</label>
+                            <select id="subject" name="subject" required 
+                                    class="w-full px-4 py-3 rounded-lg form-input focus:outline-none">
+                                <option value="" disabled selected>Sélectionnez un sujet</option>
+                                <option value="location">Location de logement</option>
+                                <option value="vente">Achat de propriété</option>
+                                <option value="publication">Publication d'annonce</option>
+                                <option value="support">Support technique</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Message *</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      class="w-full px-4 py-3 rounded-lg form-input focus:outline-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-700 text-white py-4 rounded-lg submit-btn font-semibold">
+                            <i class="fas fa-paper-plane mr-2"></i> Envoyer le message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Informations de contact -->
+                <div class="animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="bg-white rounded-xl p-8 contact-card h-full">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Nos coordonnées</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Adresse</h3>
+                                    <p class="text-gray-600">Rue KA 028, Tombolia, Commune de Ratoma<br>Conakry, Guinée</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Téléphone</h3>
+                                    <p class="text-gray-600">+224 627 10 50 89<br>+224 664 30 40 50</p>
+                                    <p class="text-sm text-gray-500 mt-1">Lun-Ven: 8h-18h | Sam: 9h-13h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Email</h3>
+                                    <p class="text-gray-600">contact@conde-logement.com</p>
+                                    <p class="text-gray-600">support@conde-logement.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-share-alt text-blue-700 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Réseaux sociaux</h3>
+                                    <div class="flex space-x-4 mt-2">
+                                        <a href="#" class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center hover:bg-blue-800 transition-colors duration-200" aria-label="Facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </a>
+                                        <a href="#" class="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:bg-blue-500 transition-colors duration-200" aria-label="Twitter">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                        <a href="#" class="w-10 h-10 rounded-full bg-pink-600 text-white flex items-center justify-center hover:bg-pink-700 transition-colors duration-200" aria-label="Instagram">
+                                            <i class="fab fa-instagram"></i>
+                                        </a>
+                                        <a href="#" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors duration-200" aria-label="LinkedIn">
+                                            <i class="fab fa-linkedin-in"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h3 class="font-semibold text-gray-800 mb-3">Heures d'ouverture</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex justify-between">
+                                    <span>Lundi - Vendredi</span>
+                                    <span>8h00 - 18h00</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>Samedi</span>
+                                    <span>9h00 - 13h00</span>
+                                </li>
+                                <li class="flex justify-between text-gray-400">
+                                    <span>Dimanche</span>
+                                    <span>Fermé</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte Google Maps -->
+    <section class="pb-16 px-4">
+        <div class="container mx-auto animate-fade-in" style="animation-delay: 0.6s;">
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.231389755697!2d-13.681822924686035!3d9.022866891094966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMDEnMjIuMyJOIDEzwrA0MCc1MS4zIlc!5e0!3m2!1sfr!2sgn!4v1620000000000!5m2!1sfr!2sgn" 
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-xl"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <a href="index.html" class="flex items-center">
+                            <!-- Logo version footer -->
+                            <img src="Images/LOGO.png" alt="CONDE-Logement" class="h-12">
+                        </a>
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme immobilière de référence en Guinée, connectant propriétaires et futurs locataires/acquéreurs depuis 2020.
+                    </p>
+                </div>
+                
+                <!-- Liens rapides -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300 transition-colors duration-200">Accueil</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300 transition-colors duration-200">Louer un logement</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300 transition-colors duration-200">Acheter une propriété</a></li>
+                        <li><a href="publier.html" class="hover:text-blue-300 transition-colors duration-200">Publier une annonce</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Ressources -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300 transition-colors duration-200">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300 transition-colors duration-200">Guide d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300 transition-colors duration-200">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-300 transition-colors duration-200">Contactez-nous</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-blue-200 mb-4">Abonnez-vous pour recevoir nos dernières offres</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-blue-700 px-4 py-2 rounded-r-lg hover:bg-blue-800 transition-colors duration-200">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+                    <a href="CGU.html" class="hover:text-white transition-colors duration-200">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white transition-colors duration-200">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white transition-colors duration-200">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion du formulaire de contact
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                // Simulation d'envoi
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Envoi en cours...';
+                
+                setTimeout(function() {
+                    // Message de succès
+                    submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Message envoyé!';
+                    submitBtn.classList.remove('bg-blue-700');
+                    submitBtn.classList.add('bg-green-600');
+                    
+                    // Réinitialiser après 3 secondes
+                    setTimeout(function() {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('bg-green-600');
+                        submitBtn.classList.add('bg-blue-700');
+                        contactForm.reset();
+                    }, 3000);
+                }, 1500);
+            });
+            
+            // Animation au scroll
+            const animateElements = document.querySelectorAll('.animate-fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

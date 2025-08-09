@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agences partenaires | CONDE-Logement</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            max-height: 100%;
+            max-width: 180px;
+        }
+        
+        .agency-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            height: 100%;
+        }
+        
+        .agency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23f9fafb" opacity=".8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .map-container {
+            height: 400px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .partner-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: #10b981;
+            color: white;
+        }
+        
+        .city-filter {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #eff6ff;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .city-filter:hover, .city-filter.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .agency-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .partner-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Barre de navigation -->
+    <nav class="bg-blue-800 text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo-container">
+                <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="logo">
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-200 font-medium">Accueil</a>
+                <a href="louer.html" class="hover:text-blue-200 font-medium">Louer</a>
+                <a href="acheter.html" class="hover:text-blue-200 font-medium">Acheter</a>
+                <a href="publier.html" class="hover:text-blue-200 font-medium">Publier</a>
+                <a href="agences.html" class="text-blue-200 font-medium border-b-2 border-blue-200">Agences</a>
+                <a href="contact.html" class="hover:text-blue-200 font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="connexion.html" class="hover:text-blue-200"><i class="fas fa-user mr-2"></i> Connexion</a>
+                <a href="inscription.html" class="bg-white text-blue-800 px-5 py-2 rounded-lg hover:bg-blue-50 font-semibold">Inscription</a>
+            </div>
+            
+            <button class="lg:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-white py-20">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl text-center mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Nos agences partenaires</h1>
+                <p class="text-xl mb-8">Découvrez notre réseau d'agences immobilières de confiance à travers toute la Guinée</p>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#agences" class="bg-white text-blue-800 px-8 py-3 rounded-lg hover:bg-blue-50 font-semibold text-lg">
+                        <i class="fas fa-building mr-2"></i> Voir les agences
+                    </a>
+                    <a href="#devenir-partenaire" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold text-lg">
+                        <i class="fas fa-handshake mr-2"></i> Devenir partenaire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Avantages partenariat -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Les avantages de notre réseau</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Pourquoi choisir une de nos agences partenaires</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Confiance et fiabilité</h3>
+                    <p class="text-gray-700">
+                        Toutes nos agences partenaires sont rigoureusement sélectionnées et contrôlées pour garantir un service de qualité.
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="feature-icon bg-green-100 text-green-600 mx-auto">
+                        <i class="fas fa-sync-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Base de données commune</h3>
+                    <p class="text-gray-700">
+                        Accès à l'ensemble des biens disponibles sur notre plateforme, augmentant vos chances de trouver la perle rare.
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="feature-icon bg-purple-100 text-purple-600 mx-auto">
+                        <i class="fas fa-percent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Tarifs préférentiels</h3>
+                    <p class="text-gray-700">
+                        Des frais d'agence réduits et des offres exclusives réservées aux clients de notre réseau.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres par ville -->
+    <section id="agences" class="py-10 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4">Trouver une agence par ville</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Sélectionnez une ville pour voir nos agences partenaires</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center">
+                <div class="city-filter active" data-city="all">Toutes les villes</div>
+                <div class="city-filter" data-city="conakry">Conakry</div>
+                <div class="city-filter" data-city="kindia">Kindia</div>
+                <div class="city-filter" data-city="kankan">Kankan</div>
+                <div class="city-filter" data-city="labe">Labé</div>
+                <div class="city-filter" data-city="nzerekore">Nzérékoré</div>
+                <div class="city-filter" data-city="boke">Boké</div>
+                <div class="city-filter" data-city="faranah">Faranah</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste des agences -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Agence 1 -->
+                <div class="agency-card fade-in" data-city="conakry">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="Agence Conakry Immobilier" class="agency-image">
+                        <span class="partner-badge">Partenaire Premium</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Conakry Immobilier</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Rue KA 128, Kaloum, Conakry
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Spécialiste du luxe et de l'immobilier haut de gamme à Conakry depuis 15 ans. Notre équipe francophone vous accompagne dans tous vos projets.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 623 45 67 89
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agence 2 -->
+                <div class="agency-card fade-in" data-city="kindia">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Agence Horizon Kindia" class="agency-image">
+                        <span class="partner-badge">Partenaire Or</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Horizon Kindia</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Avenue de la Gare, Kindia Centre
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Agence familiale avec une connaissance approfondie du marché de Kindia. Nous proposons des biens résidentiels et commerciaux à prix compétitifs.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 624 78 90 12
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agence 3 -->
+                <div class="agency-card fade-in" data-city="kankan">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560448205-97abe7367ca5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Agence Kankan Properties" class="agency-image">
+                        <span class="partner-badge">Partenaire Premium</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Kankan Properties</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Quartier Commissariat, Kankan
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Leader du marché immobilier à Kankan avec plus de 200 transactions par an. Spécialistes des maisons traditionnelles et des terrains.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 625 34 56 78
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agence 4 -->
+                <div class="agency-card fade-in" data-city="labe">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1481&q=80" alt="Agence Labé Habitat" class="agency-image">
+                        <span class="partner-badge">Partenaire Or</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Labé Habitat</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Boulevard du Marché, Labé Centre
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Agence spécialisée dans l'immobilier de montagne à Labé. Nous proposons des propriétés avec vue exceptionnelle et des terrains constructibles.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 626 45 67 89
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agence 5 -->
+                <div class="agency-card fade-in" data-city="nzerekore">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560448205-4d9b3e6bb6db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Agence Nzérékoré Green" class="agency-image">
+                        <span class="partner-badge">Partenaire Premium</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Nzérékoré Green</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Avenue de la Paix, Nzérékoré
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Experts en propriétés vertes et écologiques dans la région forestière. Nous valorisons les propriétés avec jardin et potentiel agricole.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 627 89 01 23
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agence 6 -->
+                <div class="agency-card fade-in" data-city="boke">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Agence Boké Résidences" class="agency-image">
+                        <span class="partner-badge">Partenaire Or</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-900">Boké Résidences</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Rue du Port, Boké Centre
+                        </p>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Spécialistes de l'immobilier industriel et résidentiel à Boké. Nous accompagnons les travailleurs miniers et leurs familles depuis 2008.
+                        </p>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i> +224 628 90 12 34
+                            </span>
+                            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 font-medium">
+                                Contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte des agences -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">Localisation de nos agences</h2>
+                    <p class="text-gray-700 mb-6">
+                        Retrouvez toutes nos agences partenaires sur la carte interactive. 
+                        Notre réseau couvre l'ensemble du territoire guinéen pour vous 
+                        accompagner partout dans vos projets immobiliers.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-700 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Couverture nationale</h4>
+                                <p class="text-gray-700">Plus de 20 agences dans toutes les régions administratives</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-users text-blue-700 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Conseillers experts</h4>
+                                <p class="text-gray-700">Plus de 150 agents immobiliers spécialisés par région</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-blue-700 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Horaires adaptés</h4>
+                                <p class="text-gray-700">Ouvert du lundi au samedi, selon les besoins locaux</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="map-container">
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i class="fas fa-map-marked-alt text-5xl text-blue-700 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-blue-900 mb-2">Carte de nos agences partenaires</h3>
+                                <p class="text-gray-700 mb-4">
+                                    Visualisez toutes nos agences sur la carte interactive
+                                </p>
+                                <button class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-medium">
+                                    Ouvrir la carte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devenir partenaire -->
+    <section id="devenir-partenaire" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-blue-900 mb-6">Devenez agence partenaire</h2>
+                <p class="text-gray-700 mb-8">
+                    Rejoignez notre réseau d'agences partenaires et bénéficiez de la puissance de notre plateforme 
+                    pour développer votre activité et toucher de nouveaux clients.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="partner-card">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-chart-line text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Visibilité accrue</h3>
+                        <p class="text-gray-700">
+                            Présence sur notre plateforme nationale avec des milliers de visiteurs mensuels
+                        </p>
+                    </div>
+                    
+                    <div class="partner-card">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Réseau professionnel</h3>
+                        <p class="text-gray-700">
+                            Échanges et collaborations avec les meilleures agences du pays
+                        </p>
+                    </div>
+                    
+                    <div class="partner-card">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-tools text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Outils exclusifs</h3>
+                        <p class="text-gray-700">
+                            Accès à notre suite d'outils de gestion et de marketing immobilier
+                        </p>
+                    </div>
+                </div>
+                
+                <a href="contact.html" class="inline-block bg-blue-700 text-white px-8 py-4 rounded-lg hover:bg-blue-800 font-semibold text-lg">
+                    <i class="fas fa-handshake mr-2"></i> Demander un partenariat
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <img src="https://cdn.pixabay.com/photo/2016/08/25/07/30/red-1618916_1280.png" alt="Logo MOUSTAPHA Logement" class="logo">
+                    </div>
+                    <p class="mt-2 text-blue-200">
+                        La plateforme de référence pour trouver ou proposer un logement en Guinée.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Accueil</a></li>
+                        <li><a href="annonces.html" class="hover:text-blue-300">Annonces</a></li>
+                        <li><a href="louer.html" class="hover:text-blue-300">Louer</a></li>
+                        <li><a href="acheter.html" class="hover:text-blue-300">Acheter</a></li>
+                        <li><a href="agences.html" class="text-blue-300">Agences partenaires</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="hover:text-blue-300">Blog immobilier</a></li>
+                        <li><a href="guides.html" class="hover:text-blue-300">Guides d'achat</a></li>
+                        <li><a href="faq.html" class="hover:text-blue-300">FAQ</a></li>
+                        <li><a href="agences.html" class="hover:text-blue-300">Agences partenaires</a></li>
+                        <li><a href="investissement.html" class="hover:text-blue-300">Investissement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                            <span>Rue cité, Tombolia, Conakry, Guinée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-300"></i>
+                            <span>+224 627 10 50 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                            <span>contact@CONDE.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-blue-300"></i>
+                            <span>Lun-Ven: 8h-18h | Sam: 9h-13h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-blue-300">
+                <p>&copy; 2025 CONDE-Logement. Tous droits réservés.</p>
+                <div class="mt-2 flex justify-center space-x-6 text-sm">
+                    <a href="CGU.html" class="hover:text-white">Conditions d'utilisation</a>
+                    <a href="confidentialite.html" class="hover:text-white">Politique de confidentialité</a>
+                    <a href="cookies.html" class="hover:text-white">Cookies</a>
+                    <a href="mentions.html" class="hover:text-white">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation pour les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Délai pour les animations
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.fade-in');
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 300);
+            
+            // Filtrage par ville
+            const filters = document.querySelectorAll('.city-filter');
+            const agencies = document.querySelectorAll('.agency-card');
+            
+            filters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    // Mettre à jour le filtre actif
+                    filters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const city = this.getAttribute('data-city');
+                    
+                    // Filtrer les agences
+                    agencies.forEach(agency => {
+                        if (city === 'all' || agency.getAttribute('data-city') === city) {
+                            agency.style.display = 'block';
+                        } else {
+                            agency.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
